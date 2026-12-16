@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Oop2pkEDIAVQCSWiJdY3Ab2tL5M8yEbvdnqZrhmSG44='; connect-src https://snknxxzkfsuiexmtqmwg.supabase.co; object-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Controle de faltas • Espaço Lavorato</title>
+<style>:root{--bg:#090f1c;--nav:#0e1626;--surface:#111b2e;--line:#27364e;--sub:#9cacc5;--text:#f2f6ff;--blue:#67a3ff;--green:#4bd898;color-scheme:dark;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);scroll-padding-top:18px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{min-width:310px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,input,select,textarea,kbd{border:0;background:none;padding:0}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;transition:background .14s,border-color .14s,color .14s,filter .14s}
+button:disabled{opacity:.4;cursor:default}
+button:hover:not(:disabled){filter:brightness(1.15)}
+:focus-visible,.select:focus-within,.search:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+input:focus,select:focus,textarea:focus{outline:none}
+[hidden]{display:none!important}
+svg.ic{width:17px;height:17px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+[data-icon]{display:inline-flex;align-items:center;justify-content:center}
+.container{width:min(1320px,91%);margin:auto}
+header{background:var(--nav);border-bottom:1px solid #1e2b41}
+.bar,.brand,.unit,#saved,.tools,.headline,.control,.filters,.stat,.tab,.topline,.secondline,.days,.infoRow,.row,.actionRow,.status,.qual,.dt,.noteBtn,.history,.chip,.pill,.eventHead,footer,#pages,#filterInfo:not(:empty){display:flex;align-items:center}
+.bar{height:68px;gap:10px}
+.brand{font-size:18px;letter-spacing:-.45px;font-weight:700;gap:11px}
+.logo{height:36px;width:36px;border-radius:11px;background:linear-gradient(145deg,#3985ff,#1e56e3);box-shadow:inset 0 1px 1px #8dcaff55,0 4px 20px #136aff26}
+.logo svg.ic{width:24px;height:24px;stroke-width:2.15}
+.spacer{flex:1}
+.unit,#saved{font-size:13px;font-weight:500;gap:6px;color:#adbbd2}
+.unit{border-left:1px solid #314059;padding-left:20px;margin-left:10px}
+.unit svg.ic{width:15px}
+#saved{margin-right:9px;font-size:12.5px}
+#saved svg{color:var(--blue)}
+#saved.error,#saved.error svg{color:#ff949e}
+.iconBtn{height:35px;width:35px;color:#bbc9df;border:1px solid var(--line);border-radius:9px;background:#131e31;flex-shrink:0}
+.iconBtn:hover,.control:hover{border-color:#435778;background-color:#192740}
+.headline{justify-content:space-between;gap:15px;margin:29px 0 22px}
+h1{font-size:29px;font-weight:700;letter-spacing:-.85px;line-height:1.25}
+#summary{color:var(--sub);margin-top:6px;font-size:14px}
+.sep{display:inline-block;width:4px;height:4px;background:#576882;border-radius:50%;vertical-align:middle;margin:0 9px 2px}
+.tools,.filters,.actionRow{gap:12px}
+.control,.field{background:#101a2c;border:1px solid var(--line);border-radius:9px;padding:0 14px;min-height:41px;gap:10px;font-size:13.5px;font-weight:500;color:#dee7f7}
+.control svg{color:#9fb1cf}
+.control.primary,.primary{background:#2667ec;color:white;border:1px solid #3d7dff;box-shadow:inset 0 1px 0 #ffffff10;font-weight:600}
+.primary svg{color:white}
+.primary:hover{background:#286af2}
+#period svg:last-child,.select [data-icon=ChevronDown] svg{width:14px}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.highest{--tone:#ff687a;--rgb:255,81,105}
+.medium{--tone:#f7c451;--rgb:247,183,52}
+.low{--tone:#74afff;--rgb:61,136,255}
+.resolved{--tone:#44d6a1;--rgb:46,208,153}
+.stat{gap:14px;background:linear-gradient(110deg,rgba(var(--rgb),.06),rgba(var(--rgb),.014)),#10192a;border:1px solid rgba(var(--rgb),.24);padding:17px 20px;border-radius:13px;text-align:left;justify-content:stretch}
+.stat:hover,.stat.active{border-color:var(--tone);background:linear-gradient(115deg,rgba(var(--rgb),.13),rgba(var(--rgb),.04)),#10192a}
+.statIcon{display:grid;place-items:center;border:1px solid rgba(var(--rgb),.15);background:rgba(var(--rgb),.105);width:43px;height:43px;border-radius:12px;flex:none;color:var(--tone)}
+.statIcon svg{width:23px;height:23px}
+.statName{font-size:15px;font-weight:650;color:var(--tone);line-height:1.35}
+.range{display:block;font-weight:400;color:#acb9ce;font-size:12.5px;margin-top:3px}
+.stat strong{font-variant-numeric:tabular-nums;font-size:29px;margin-left:auto;letter-spacing:-.8px}
+#tabs{margin-top:21px;display:flex;gap:clamp(18px,2.6vw,43px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#2b3e5d transparent}
+.tab{gap:8px;color:var(--sub);font-size:14px;font-weight:550;white-space:nowrap;flex-shrink:0;padding:14px 1px 15px;border-bottom:2px solid transparent}
+.tab.on{color:var(--blue);border-color:#3983ff}
+.badge{background:#1e2a3d;color:#b4c2d9;border-radius:7px;font-size:12px;font-weight:600;min-width:22px;padding:1px 7px}
+.on .badge,.badge.blue{background:#163569;color:#8dbaff}
+.filters{margin:20px 0 17px}
+.search{flex:1;min-width:160px;cursor:text}
+.search input{flex:1;min-width:0;width:100%}
+::placeholder{color:#8d9fba;opacity:1}
+kbd{font:12px 'Segoe UI';color:#91a1ba;border-radius:4px;border:1px solid #36455e;padding:0 6px;line-height:19px}
+.select{position:relative;cursor:pointer;max-width:26%}
+.select span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.select select{position:absolute;inset:0;width:100%;opacity:0}
+select,option{background-color:var(--surface);color:var(--text)}
+#filterInfo:not(:empty),#pages,footer{justify-content:space-between;font-size:13px;color:var(--sub);gap:10px}
+#filterInfo:not(:empty){margin:-2px 0 14px}
+#list{display:grid;gap:11px}
+.patient{position:relative;isolation:isolate;background:linear-gradient(100deg,rgba(var(--rgb),.087),rgba(var(--rgb),.026) 84%),#0f192a;border:1px solid rgba(var(--rgb),.33);border-radius:13px;overflow:hidden}
+.patient:before,.event:before{content:"";position:absolute;top:0;bottom:0;left:0;width:5px;background:rgb(var(--rgb))}
+.patient:hover,.patient.open{border-color:rgba(var(--rgb),.65)}
+.overview{display:flex;align-items:center;gap:21px;min-height:99px;padding:15px 19px 15px 8px;cursor:pointer}
+.count{display:flex;align-items:center;flex-direction:column;color:#bac7d8;font-size:12px;font-weight:500;min-width:89px;line-height:1.25;border-right:1px solid rgba(var(--rgb),.25);gap:1px}
+.count strong{font-variant-numeric:tabular-nums;color:var(--tone);font-size:27px;font-weight:750;letter-spacing:-.6px}
+.identity{flex:1;min-width:0}
+.topline,.secondline,.row,.actionRow,.eventHead{flex-wrap:wrap}
+.topline{gap:8px}
+.name{font-size:15.5px;font-weight:700;letter-spacing:-.18px;line-height:1.36;overflow-wrap:anywhere;max-width:100%}
+.copy{padding:3px;border-radius:5px;border:1px solid #33425c;background:#131f33;color:#afbed5}
+.copy svg{width:13px;height:13px}
+.chip{border:1px solid #3a4c68;background:#121e31;padding:2px 9px;border-radius:6px;color:#dce6f6;font-size:11.5px;font-weight:650;overflow-wrap:anywhere}
+.chip.missing{color:#adbbd2;border-style:dashed}
+.secondline{gap:13px;margin-top:9px;color:#abb9cf;font-size:12.5px}
+.days,.dt{gap:6px}
+.days svg,.dt svg,.qual svg{width:14px;height:14px}
+.pill{color:var(--tone);font-size:12px;font-weight:650;line-height:1.35;background:rgba(var(--rgb),.13);border-radius:6px;padding:3px 8px;gap:6px}
+.pill svg{width:14px;height:14px;stroke-width:2.35}
+.expand{border-radius:20px;color:white;font-weight:600;font-size:12px;padding:5px 12px;background:#245ede;border:1px solid #4177ed;gap:7px;white-space:nowrap}
+.expand svg{width:14px;height:14px}
+.actions{display:flex;align-items:center;gap:21px}
+.message{color:#afc4e4;background:#111c2f;border-color:#374967}
+.statusWrap{padding-left:20px;border-left:1px solid #ffffff1a;text-align:right}
+.stateLabel{font-size:12px;font-weight:650;display:block;margin-bottom:5px;line-height:1.2}
+.status{gap:6px;padding:6px;border-radius:10px;background:#080f1e;border:1px solid #27344a;box-shadow:0 3px 8px #0002}
+.statusBtn{width:28px;height:28px;border-radius:7px;border:1px solid #ffffff38;box-shadow:inset 0 0 0 1px #ffffff0a;color:#fff;background:var(--fill)}
+.statusBtn svg{width:15px;height:15px;stroke-width:2.1}
+.statusBtn.selected{outline:2px solid var(--ring);outline-offset:1px}
+.statusBtn.selected svg{stroke-width:2.8}
+.statusBtn:focus-visible{outline-color:white}
+.details{margin:0 16px 16px 20px;padding:16px;background:#0b1323;border:1px solid #2a3c58;border-radius:11px}
+.details h3{font-size:14px;font-weight:650}
+.details .actionRow,.infoRow,.eventHead{justify-content:space-between}
+.field{width:100%;padding:9px 12px;background:#101b2d;font-weight:400;min-width:0}
+.field:focus{border-color:#4e91ff;box-shadow:0 0 0 2px #286ae533}
+textarea.field{resize:vertical;display:block;min-height:64px}
+.fieldLabel{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#d1ddf1;min-width:0}
+.situation{display:grid;grid-template-columns:minmax(185px,1fr) 2.2fr auto;gap:14px;align-items:end;margin-bottom:11px}
+.textBtn{color:#80b3ff;font-size:13px;font-weight:550}
+.textBtn svg{width:15px;height:15px}
+.textBtn.red,.red{color:#ff8f9d}
+.history{color:var(--sub);font-size:12px;gap:7px}
+.history svg{width:14px}
+.eventHead{gap:8px;border-bottom:1px solid var(--line);padding:16px 0 11px;margin-bottom:11px}
+.eventHead .row{gap:9px}
+.event{position:relative;border:1px solid #2c405d;border-radius:10px;background:#121f33;overflow:hidden;margin-top:8px;padding:13px 14px 13px 17px;--rgb:72,129,221}
+.event.qualified{--rgb:75,154,246;background:#102540;border-color:#265a98}
+.event.incomplete{--rgb:212,164,76}
+.infoRow{gap:15px}
+.stamp{width:105px;flex:none;border-right:1px solid #ffffff20;font-size:12px;display:grid;gap:4px;color:#acbed6}
+.stamp .dt:first-child{color:white;font-size:14px;font-weight:650}
+.procedure{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.pro{margin-top:6px;display:flex;gap:6px;align-items:center;color:#b4c6de;font-size:12.5px;overflow-wrap:anywhere}
+.pro svg{width:14px}
+.event .row{gap:8px}
+.noteBtn,.qual,.mini{font-size:12px;gap:5px;border-radius:7px;padding:6px 9px;border:1px solid #364967;background:#101a2b;color:#becee6}
+.noteBtn svg,.mini svg{width:14px;height:14px}
+.qual{cursor:pointer;font-weight:550}
+.qual input{margin:0 2px 0 0;accent-color:#3488ee;width:15px;height:15px}
+.qual:has(:checked){color:#9fcaff;background:#133263;border-color:#2e69b1}
+.event .fieldLabel{margin-top:12px}
+.noteBtn.noted{color:#96c5ff;border-color:#467acd}
+.info{color:#9ec2f8;border-radius:50%;padding:3px}
+.info svg{width:18px;height:18px}
+#pages{margin:18px 0}
+.row{gap:10px}
+.pageNum{width:32px;height:32px;border-radius:8px;font-size:13px;color:#bbcae2}
+.pageNum.on{background:#245ede;color:white}
+.pageNum:hover{background:#213150}
+footer{border-top:1px solid var(--line);padding:20px 0 30px;margin-top:26px}
+.empty{border:1px dashed #33445d;border-radius:14px;padding:46px 15px;text-align:center;color:var(--sub)}
+.empty h3{margin:10px 0 5px;color:white}
+.empty svg{width:32px;height:32px;color:var(--blue)}
+.empty button{margin-top:12px}
+dialog{border:1px solid #324968;background:#101a2d;border-radius:16px;color:var(--text);padding:22px;width:min(510px,94%);max-height:90dvh;box-shadow:0 20px 100px #0009}
+dialog::backdrop{background:#030816bb;backdrop-filter:blur(3px)}
+dialog h2{font-size:19px;letter-spacing:-.4px}
+dialog .actionRow{justify-content:space-between}
+.dialogBody{margin:18px 0 4px;display:grid;gap:15px;overflow-wrap:anywhere}
+.dialogBody p,.muted{color:#b0bfd6;font-size:13.5px}
+.dialogBody strong{color:#e3eeff}
+.dialogBody .actionRow{justify-content:flex-end;margin-top:5px}
+.dialogBody .option{justify-content:flex-start;white-space:normal;text-align:left;padding:11px 14px}
+.dialogBody .option span{flex:1}
+.divider{height:1px;background:var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.danger{background:#bd3047;border-color:#e25d6d;color:white}
+.control.danger:hover{background:#be3948}
+#tip,#toast{position:fixed;z-index:1000;border-radius:9px;box-shadow:0 8px 26px #0006;max-width:min(330px,92vw);padding:9px 13px;color:#edf4ff;font-size:13px;overflow-wrap:anywhere}
+#tip{background:#243651;border:1px solid #475f81;pointer-events:none}
+#toast{background:#19314b;border:1px solid #37587c;bottom:25px;left:50%;transform:translateX(-50%);max-width:min(510px,92vw);width:max-content;display:flex;gap:14px;align-items:center}
+#toast button{color:#9ecbff}
+#top{position:fixed;right:14px;bottom:20px;box-shadow:0 2px 16px #03081788}
+@media(min-width:1450px){.container{width:min(1380px,90%)}}
+@media(max-width:1150px){
+.container{width:94%}.stat{padding:15px 13px;gap:10px}.statIcon{width:36px;height:36px}.stat strong{font-size:26px}#metrics{gap:10px}#tabs{gap:21px}.tab{font-size:13px;gap:6px}.overview,.actions{gap:15px}.statusWrap{padding-left:15px}.count{min-width:77px}.select{padding:0 11px;gap:8px}.event .infoRow{flex-wrap:wrap}.event .identity{min-width:52%}.event .infoRow>.row{margin-left:auto}
+}
+@media(max-width:910px){
+#metrics{grid-template-columns:repeat(2,1fr)}.headline{margin-top:22px;flex-wrap:wrap}.filters{flex-wrap:wrap;gap:9px}.search{flex-basis:100%}.select{flex:1;max-width:none;min-width:0}.select [data-icon=ChevronDown]{margin-left:auto}.situation{grid-template-columns:1fr 1.6fr}.situation>.control{grid-column:span 2}.actions{gap:10px}.statusWrap{padding-left:12px}.overview{padding-right:13px;gap:12px}.name{font-size:14px}.secondline{gap:8px}.headline .tools{gap:9px}.headline .control{padding:0 11px;font-size:13px}.count{min-width:68px}
+}
+@media(max-width:720px){
+.bar{height:59px;gap:7px}.brand{font-size:16px;gap:8px}.logo{width:32px;height:32px}.bar .iconBtn{width:31px;height:31px}.unit{padding-left:9px;margin-left:3px;font-size:12px}.unit svg{display:none}#saved{font-size:0;gap:0;margin-right:2px}.container{width:93%}
+h1{font-size:25px}.headline{gap:15px;margin:21px 0 15px}.tools{width:100%}.headline .control{flex:1;min-height:38px;gap:6px;padding:0 7px;white-space:nowrap;font-size:12px}#period{flex:1.1}#period svg:last-child{display:none}
+.stat{padding:12px;gap:9px}.statName{font-size:13px}.statIcon{width:30px;height:30px;border-radius:9px}.statIcon svg{width:18px;height:18px}.stat strong{font-size:22px}.range{font-size:11px}#metrics{gap:8px}
+#tabs{margin-top:12px;gap:18px}.tab{padding:11px 0}.filters{margin:14px 0}.select{font-size:12px;gap:5px;padding:0 9px;min-height:37px}.select>span:first-child{display:none}.select:nth-child(2){flex:1.2}
+.overview{display:grid;grid-template-columns:60px 1fr;align-items:start;padding:14px 14px 12px 5px;gap:11px}.count{min-width:0;margin-top:2px}.actions{grid-column:1/-1;padding:9px 0 0 10px;border-top:1px solid #ffffff14}.statusWrap{display:flex;align-items:center;gap:8px;border-left:0;padding:0;margin-left:auto}.stateLabel{margin:0;font-size:11px}.status{padding:5px;gap:6px}.statusBtn{width:26px;height:26px}.topline{gap:6px}.chip{font-size:10.5px}.secondline{font-size:12px}.expand{font-size:11px;padding:5px 9px}.pill{font-size:11px}.actions .message{width:31px;height:31px}
+.details{margin:0 8px 10px 12px;padding:11px}.situation{display:flex;flex-direction:column;align-items:stretch;gap:9px}.infoRow{gap:11px}.event{padding:12px}.stamp{display:flex;width:100%;border:none;gap:10px}.event .infoRow>.row{margin-left:0}.procedure,.pro{font-size:12px}.event .row{gap:6px}.event .qual,.event .noteBtn{font-size:11px;padding:6px}.eventHead .row{font-size:11px}
+#pages{flex-direction:column}#pages .row{gap:6px}footer{font-size:12px}
+}
+@media(max-width:470px){
+.stat{padding:11px 9px;gap:6px}.statIcon{background:none;width:19px;border:0}.stat strong{font-size:21px}.unit{border:none;margin:0;padding:0}.unit span{display:none}.filters{gap:6px}.select{padding:0 7px}.stateLabel{display:none}.range{font-size:10.5px}.name{font-size:13.5px}.details .muted{font-size:12px}
+}
+@media(max-width:380px){.unit,.statIcon{display:none}.statusBtn{width:24px;height:24px}.actions{gap:5px}.headline .control svg{display:none}.overview{padding-right:8px;grid-template-columns:50px 1fr}.event .qual{padding:6px 4px}}
+@media(max-width:520px){
+.select:nth-child(2):has(option[value=""]:checked) #planLabel{font-size:0}
+.select:nth-child(2):has(option[value=""]:checked) #planLabel:after{content:"Convênio";font-size:12px}
+.stateLabel{display:block;max-width:65px;white-space:normal}
+.statusWrap{gap:5px}
+}
+@media(max-width:385px){.stateLabel{display:none}}
+@media(max-width:910px){#metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.statName{font-size:13px}.stat{padding:12px 10px}}
+@media(max-width:720px){#metrics{grid-template-columns:1fr;gap:6px}.stat{padding:8px 12px}.statName{font-size:14px}.range{font-size:12px;margin:0}.stat strong{font-size:23px}}
+
+
+#tabs [data-index="3"].on{color:#54db9e;border-color:#3aca87}
+#tabs [data-index="3"].on .badge{background:#134337;color:#75e6b6}
+.resolved{background:linear-gradient(100deg,#102e2e,#112529);border-color:#22634a}
+#didContact{width:17px;height:17px;accent-color:#367fff}
+dialog.wide{width:min(960px,96%)}
+.reportInputs{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:12px}
+.reportTitle{font-size:16px;margin:3px 0 5px}
+.reportCard{border:1px solid #304661;background:#132038;padding:14px;border-radius:10px;font-size:13px;line-height:1.7;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.reportCard{white-space:normal}.reportCard>div{white-space:pre-wrap}
+.reportLine,.timeline{color:#b4c7e2}
+.timeline{border-top:1px solid #2d405d;margin-top:9px;padding-top:8px}
+.reportList{max-height:42dvh;overflow:auto;margin-top:10px}
+#login{min-height:100dvh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#102444,transparent 62%)}
+#login form{width:min(410px,100%);background:#101a2c;border:1px solid #2c405f;padding:32px;border-radius:18px;box-shadow:0 18px 60px #0004;display:grid;gap:18px}
+#login h1{font-size:25px}#login .brand{font-size:16px;margin-bottom:4px}#login p{font-size:13px;color:var(--sub)}
+#login #loginError{color:#ffa1aa}
+#loginError:empty{display:none}
+#saved{cursor:pointer}
+#saved.error{font-size:12px;max-width:180px}
+#saved.error svg{flex-shrink:0}
+#printArea{display:none}
+@media(max-width:1000px){.headline{flex-wrap:wrap}.tools{flex-wrap:wrap}.reportInputs{grid-template-columns:1fr 1fr}.reportInputs label:nth-child(2){grid-row:2;grid-column:1/-1}}
+@media(max-width:580px){.headline .tools #period{order:-1;flex:1 0 100%}.reportInputs{display:flex;flex-direction:column}.bar .unit{display:none}.reportList{max-height:none}.bar .iconBtn{flex-shrink:0}.bar{gap:4px}.bar .brand{font-size:14px}.bar .logo{width:27px;height:27px}.bar .logo svg{width:20px}#saved.error{max-width:70px;font-size:10px}}
+@media print{
+ body>*:not(#printArea),dialog,.wide[open],dialog::backdrop{display:none!important;background:transparent!important}
+ html,body,#printArea,#printArea *{background:#fff!important;color:#111!important;overflow:visible!important;max-height:none!important;box-shadow:none!important;font-size:10pt}
+ #printArea{display:block!important}#printArea h2{font-size:16pt}#printArea .reportCard{break-inside:avoid;border:1px solid #abb6c5;padding:10px;line-height:1.45}#printArea .timeline{border-color:#bdc9d7}
+ @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="iHeartPulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol><symbol id="iMapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="iCheckCheck" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol><symbol id="iDatabase" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol><symbol id="iSettings2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol><symbol id="iChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="iChevronUp" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol><symbol id="iChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="iChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="iCalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="iFileUp" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></symbol><symbol id="iSiren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></symbol><symbol id="iTriangleAlert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="iCircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol id="iCircleArrowDown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></symbol><symbol id="iListTodo" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><rect x="3" y="4" width="6" height="6" rx="1"/></symbol><symbol id="iMessageCircle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="iClock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="iCircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="iUsers" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="iUserRoundMinus" viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M22 19h-6"/></symbol><symbol id="iSearch" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="iShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="iArrowDownWideNarrow" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/></symbol><symbol id="iCopy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="iCalendarX2" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m17 22 5-5"/><path d="m17 17 5 5"/></symbol><symbol id="iCheck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="iX" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="iInfo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="iMessageSquareText" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></symbol><symbol id="iMessageCircleMore" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></symbol><symbol id="iSend" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="iUserRound" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol><symbol id="iClipboardCheck" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="iPencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="iFileSignature" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol id="iCircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="iSave" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="iRotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="iUpload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="iDownload" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="iSlidersHorizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="iArrowUpDown" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol><symbol id="iFunnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></symbol><symbol id="iListFilter" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol><symbol id="iCalendarClock" viewBox="0 0 24 24"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></symbol><symbol id="iClock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="iHistory" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol><symbol id="iCheckCircle2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="iArchive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="iUserRoundCheck" viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="m16 19 2 2 4-4"/></symbol><symbol id="iSquarePen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol><symbol id="iClipboardList" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="iFileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="iPlus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="iChevronsUp" viewBox="0 0 24 24"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></symbol><symbol id="iTrash2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="iHardDrive" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol><symbol id="iFileCheck2" viewBox="0 0 24 24"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></symbol><symbol id="iFolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="iBell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="iUserRoundX" viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 11.873-7"/><circle cx="10" cy="8" r="5"/><path d="m17 17 5 5"/><path d="m22 17-5 5"/></symbol><symbol id="iPhone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="iEllipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="iCircleDashed" viewBox="0 0 24 24"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></symbol><symbol id="iCalendarCheck2" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m16 20 2 2 4-4"/></symbol><symbol id="iBarChart3" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="iSignalHigh" viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/></symbol><symbol id="iArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol></svg>
+<section id="login"><form id="signin">
+<div class="brand"><div class="logo" data-icon="HeartPulse"></div> Espaço Lavorato</div>
+<div><h1>Controle de faltas</h1><p>Asa Norte · Acesso da equipe</p></div>
+<label class="fieldLabel">E-mail<input id="loginEmail" class="field" type="email" autocomplete="username" placeholder="Seu e-mail de acesso" required></label>
+<label class="fieldLabel">Senha<input id="loginPass" class="field" type="password" autocomplete="current-password" placeholder="Sua senha" required></label>
+<p id="loginError" role="alert"></p><button type="submit" class="control primary" id="enter">Entrar</button>
+<p>Use a conta cadastrada pela administração. A sessão termina após 30 minutos de inatividade.</p>
+</form></section>
+<header hidden><div class="container bar">
+<div class="brand"><div class="logo" data-icon="HeartPulse"></div>Espaço Lavorato</div>
+<div class="unit"><span data-icon="MapPin"></span>Asa Norte</div>
+<div class="spacer"></div><button id="saved" aria-label="Sincronização"></button>
+<button class="iconBtn" data-act="backup" data-icon="Database" title="Cópias de segurança" aria-label="Cópias de segurança"></button>
+<button class="iconBtn" data-act="settings" data-icon="Settings2" title="Configurar prioridades" aria-label="Configurar prioridades"></button>
+<button id="account" data-icon="UserRound" class="iconBtn" title="Alterar senha" aria-label="Alterar senha"></button><button id="exit" class="control">Sair</button></div></header>
+<main hidden class="container">
+<div class="headline"><div><h1>Controle de faltas</h1><div id="summary"></div></div>
+<div class="tools"><button class="control" data-act="report"><span data-icon="FileText"></span>Relatórios</button><button class="control" id="period" data-act="period"></button>
+<button class="control primary" data-act="import"><span data-icon="FileUp"></span>Importar planilha</button></div></div>
+<div id="metrics"></div>
+<nav id="tabs" aria-label="Acompanhamento"></nav>
+<div class="filters">
+<label class="control search"><span data-icon="Search"></span><input type="search" id="search" placeholder="Buscar paciente..." aria-label="Buscar paciente" autocomplete="off"><kbd>/</kbd></label>
+<label class="control select"><span data-icon="ShieldCheck"></span><span id="planLabel">Todos os convênios</span><span data-icon="ChevronDown"></span><select id="plan" aria-label="Convênio"></select></label>
+<label class="control select"><span data-icon="ListFilter"></span><span id="priorityLabel">Prioridade</span><span data-icon="ChevronDown"></span><select id="priority" aria-label="Prioridade"></select></label>
+<label class="control select"><span data-icon="ArrowDownWideNarrow"></span><span id="orderLabel">Mais faltas</span><span data-icon="ChevronDown"></span><select id="order" aria-label="Ordenar pacientes"><option value="count">Mais faltas</option><option value="name">Nome (A–Z)</option><option value="days">Mais dias com falta</option><option value="low">Menos faltas</option></select></label>
+</div>
+<div id="filterInfo"></div>
+<section id="list" aria-label="Pacientes"></section>
+<div id="pages"></div>
+<footer><span>Espaço Lavorato • Asa Norte</span><button class="textBtn" data-act="help"><span data-icon="CircleHelp"></span>Como funciona</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<button id="top" class="iconBtn" data-act="top" title="Voltar ao topo" aria-label="Voltar ao topo" hidden data-icon="ChevronsUp"></button>
+<input type="file" id="xlsx" accept=".xlsx" hidden><input type="file" id="json" accept=".json" hidden>
+
+<script>
+'use strict';
+const online=true;
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), icon=n=>'<svg class="ic" aria-hidden="true"><use href="#i'+n+'"/></svg>';
+const normalize=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+const plural=(n,s,p)=>n+' '+(n===1?s:p), day=s=>s.split('/').reverse().join('-');
+function parseReport(rows){
+ const h=rows.findIndex(a=>normalize(a[0])==='assistido'&&normalize(a[1])==='convenio'&&normalize(a[2])==='data'&&normalize(a[8])==='motivo da falta');
+ const dates=rows.slice(0,h).flat().join(' ').match(/\d{2}\/\d{2}\/\d{4}/g);
+ if(h<0||!dates||dates.length<2)throw Error('Use o relatório de faltas com o período no título e as colunas de Assistido a Justificada.');
+ const list=[], byName=new Set();let group=[];
+ const finish=(count,days)=>{
+  if(!group.length||count!==group.length||!days||days>count)throw Error('Os totais não correspondem às linhas do relatório. Verifique o arquivo.');
+  const name=group[0][0],key=normalize(name);
+  if(byName.has(key)||group.some(a=>normalize(a[0])!==key))throw Error('Confira os nomes e os subtotais de cada paciente no relatório.');
+  byName.add(key);
+  const events=group.map((a,i)=>({id:i,date:a[2]||(dates[0]===dates[1]?dates[0]:''),time:a[3],plan:a[1],pro:a[5],proc:a[6],reason:a[8],just:a[9]}));
+  list.push({name,key,events,days,id:list.length});group=[];
+ };
+ for(let a of rows.slice(h+1)){
+  a=Array.from(a,v=>String(v??'').trim());
+  if(!a[0])continue;
+  const m=a[0].match(/Total de faltas:\s*(\d+)\s*\|\s*Dias com falta:\s*(\d+)/i);
+  if(m){finish(+m[1],+m[2]);continue}
+  if(a[4]&&normalize(a[4])!=='falta')throw Error('A planilha contém linhas de outro tipo de atendimento.');
+  group.push(a);
+ }
+ if(group.length||!list.length)throw Error('Não foi possível conferir os subtotais do relatório.');
+ return {start:dates[0],end:dates[1],list};
+}
+const levels=[['Urgente','Siren','highest'],['Moderada (entrar em contato)','CircleAlert','medium'],['Baixa (atenção)','CircleArrowDown','low']];
+const defaults=[3,2];
+const states=[['Pendente','ListTodo','#2355bb','#82b2ff'],['Contato realizado','MessageCircle','#7549be','#c3a3ff'],['Aguardando retorno','Clock3','#b7790b','#ffd070'],['Resolvido','CircleCheck','#10875a','#59e5a9']];
+const tabs=[['Pendentes','ListTodo'],['Contatados','MessageCircle'],['Aguardando retorno','Clock3'],['Resolvidos','CircleCheck'],['Pacientes ativos','Users'],['Inativos','UserRoundMinus']];
+const seed=online?null:parseReport(JSON.parse($('seed').textContent)),key='espaco.lavorato.faltas.v1',initial={version:1,limits:[...defaults],reports:[seed],current:0,inactive:{}};
+let db=initial,loaded='',storageIssue=false,view=0,pg=1,expanded=null,perPage=25,toastTimer,undoFn,locked=false;
+function valid(x){
+ if(x?.version===1&&Array.isArray(x.limits)&&x.limits.length===3)x.limits=[...defaults];
+ if(x?.version!==1||!Array.isArray(x.limits)||x.limits.length!==defaults.length||!x.limits.every((a,i)=>Number.isInteger(a)&&a>=2&&(!i||a<x.limits[i-1]))||!x.inactive||!Array.isArray(x.reports)||!Number.isInteger(x.current)||!x.reports[x.current])throw Error('Cópia de segurança inválida.');
+ for(const r of x.reports){
+ if(!r||![r.start,r.end].every(s=>/^\d\d\/\d\d\/\d{4}$/.test(s))||!Array.isArray(r.list)||!r.list.length)throw Error('Período inválido.');
+ r.list.forEach((p,i)=>{if(!p||typeof p.name!=='string'||p.key!==normalize(p.name)||p.id!==i||!Array.isArray(p.events)||!p.events.length||p.events.some((e,j)=>!e||e.id!==j||[e.date,e.time,e.pro,e.proc,e.reason,e.plan,e.note].some(v=>v!=null&&typeof v!=='string'))||!Number.isInteger(p.days)||![0,1,2,3].includes(p.state??0))throw Error('Dados de paciente inválidos.')});
+ }
+ return x;
+}
+if(!online)try{loaded=localStorage.getItem(key)||'';if(loaded)db=valid(JSON.parse(loaded))}catch{storageIssue=true}
+const report=()=>db.reports[db.current],patients=()=>report().list, isInactive=p=>Object.hasOwn(db.inactive,'n:'+p.key), state=p=>p.state||0, score=p=>p.events.length,priority=p=>{let idx=db.limits.findIndex(n=>score(p)>=n);return idx<0?levels.length-1:idx},plans=p=>[...new Set(p.events.map(e=>e.plan).filter(Boolean))],qualified=p=>p.events.filter(e=>e.qual).length;
+function saved(){
+ if(online)return;
+ $('saved').className=storageIssue?'error':'';
+ $('saved').innerHTML=storageIssue?icon('TriangleAlert')+'Sem salvamento local':icon('CheckCheck')+'Salvo neste navegador';
+ $('saved').title=storageIssue?'Exporte uma cópia para preservar as alterações.':'Os dados ficam neste navegador, neste dispositivo.';
+}
+function save(){
+ if(online)return cloudSave();
+ try{
+ if(locked||localStorage.getItem(key)!==(loaded||null)){locked=true;throw Error()}
+ let json=JSON.stringify(db);localStorage.setItem(key,json);loaded=json;storageIssue=false;
+ }catch{storageIssue=true}
+ saved();
+ if(storageIssue)setTimeout(()=>toast(locked?'Outra aba alterou os dados. Faça uma cópia e recarregue a página.':'Sem salvamento local. Baixe uma cópia de segurança.',null,12000),50);
+}
+function toast(message,undo=null,ms=4400){
+ clearTimeout(toastTimer);undoFn=undo;
+ $('toast').innerHTML=esc(message)+(undo?'<button data-act="undo">Desfazer</button>':'');
+ $('toast').hidden=false;toastTimer=setTimeout(()=>{$('toast').hidden=true;undoFn=null},ms)
+}
+function options(items,selected){return items.map(([k,v])=>'<option value="'+esc(k)+'" '+(String(k)===String(selected)?'selected':'')+'>'+esc(v)+'</option>').join('')}
+function setFilters(){
+ $('search').value='';$('order').value='count';
+ fillPlans();
+ $('priority').innerHTML=options([['','Prioridade'],...levels.map((a,i)=>[i,a[0]])],'');
+}
+function fillPlans(){
+ $('plan').innerHTML=options([['','Todos os convênios'],...Array.from(new Set(patients().flatMap(plans))).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(v=>[v,v]),['?','Não informado']],'');
+}
+function belongs(p,t){return t===5?isInactive(p):!isInactive(p)&&(t===4||state(p)===t)}
+function range(i){
+ let min=db.limits[i]||1,max=db.limits[i-1]-1;
+ return !i?min+' ou mais faltas':min===max?plural(min,'falta','faltas'):min+' a '+max+' faltas';
+}
+function render(){
+ const all=patients(),r=report();
+ $('period').innerHTML=icon('CalendarDays')+esc(r.start)+' – '+esc(r.end)+icon('ChevronDown');
+ $('summary').innerHTML=plural(all.length,'paciente','pacientes')+'<span class="sep"></span>'+plural(all.reduce((a,p)=>a+score(p),0),'falta registrada','faltas registradas');
+ const oldScroll=$('tabs').scrollLeft;
+ $('tabs').innerHTML=tabs.map(([name,ic],i)=>`<button class="tab ${i===view?'on':''}" data-act="tab" data-index="${i}" aria-pressed="${i===view}">${icon(ic)}${name}<span class="badge">${all.filter(p=>belongs(p,i)).length}</span></button>`).join('');
+ $('tabs').scrollLeft=oldScroll;
+ renderList();
+}
+function renderList(){
+ const term=normalize($('search').value),plan=$('plan').value,lv=$('priority').value,order=$('order').value;
+ for(let f of ['plan','priority','order'])$(f+'Label').textContent=$(f).selectedOptions[0].textContent;
+ const base=patients().filter(p=>belongs(p,view)&&(!term||p.key.includes(term))&&(!plan||(plan==='?'?!plans(p).length:plans(p).includes(plan))));
+ $('metrics').innerHTML=levels.map(([name,ic,cl],i)=>`<button class="stat ${cl} ${lv===String(i)?'active':''}" data-act="metric" data-index="${i}" aria-pressed="${lv===String(i)}" title="Filtrar por prioridade ${name.toLowerCase()} nesta aba"><span class="statIcon">${icon(ic)}</span><span><span class="statName">${name}</span><span class="range">${range(i)}</span></span><strong>${base.filter(p=>priority(p)===i).length}</strong></button>`).join('');
+ const arr=base.filter(p=>!lv||priority(p)===+lv);
+ arr.sort((a,b)=>(order==='count'?score(b)-score(a):order==='days'?b.days-a.days:order==='low'?score(a)-score(b):0)||a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'}));
+ const total=arr.length,last=Math.ceil(total/perPage);
+ pg=Math.min(pg,last||1);
+ let start=(pg-1)*perPage;
+ $('filterInfo').innerHTML=term||plan||lv?plural(total,'paciente encontrado','pacientes encontrados')+'<button class="textBtn" data-act="clear">'+icon('X')+'Limpar filtros</button>':'';
+ $('list').innerHTML=arr.slice(start,start+perPage).map(card).join('')||`<div class="empty">${icon(tabs[view][1])}<h3>${term||plan||lv?'Nenhum paciente encontrado':'Nenhum paciente nesta aba'}</h3>${term||plan||lv?'Tente ajustar os filtros.':(['Não há contatos pendentes.','Os pacientes marcados com “Contato realizado” aparecerão aqui.','Marque “Aguardando retorno” após falar com a família.','Os casos resolvidos aparecerão aqui.','Não há pacientes ativos neste relatório.','Os pacientes inativados aparecerão aqui.'][view])}</div>`;
+ let pages=[];
+ for(let i=1;i<=last;i++){if(i===1||i===last||Math.abs(i-pg)<2)pages.push(`<button class="pageNum ${pg===i?'on':''}" data-act="page" data-index="${i}">${i}</button>`);else if(pages.at(-1)!=='…')pages.push('…')}
+ $('pages').innerHTML=total?`<span>${start+1}–${Math.min(start+perPage,total)} de ${plural(total,'paciente','pacientes')}</span>${last>1?`<div class="row"><button class="pageNum" aria-label="Anterior" data-act="page" data-index="${pg-1}" ${pg===1?'disabled':''}>${icon('ChevronLeft')}</button>${pages.join('')}<button class="pageNum" aria-label="Próxima" data-act="page" data-index="${pg+1}" ${pg===last?'disabled':''}>${icon('ChevronRight')}</button></div>`:''}`:'';
+}
+function card(p){
+ const [title,ic,cl]=state(p)===3?['Resolvido','CircleCheck','resolved']:levels[priority(p)],open=expanded===p.id,ps=plans(p),inactive=isInactive(p),s=state(p),q=qualified(p);
+ return `<article class="patient ${cl} ${open?'open':''}" data-id="${p.id}" id="p${p.id}">
+ <div class="overview" data-act="expand">
+ <div class="count"><strong>${score(p)}</strong>${score(p)===1?'falta':'faltas'}</div>
+ <div class="identity"><div class="topline"><h2 class="name">${esc(p.name)}</h2><button class="copy" data-act="copy" data-tip="Copiar nome" aria-label="Copiar nome">${icon('Copy')}</button>
+ ${ps.map(v=>'<span class="chip">'+esc(v)+'</span>').join('')||'<span class="chip missing">Convênio não informado</span>'}</div>
+ <div class="secondline"><span class="pill">${icon(ic)}${title}</span><span class="days">${icon('CalendarX2')}${plural(p.days,'dia','dias')} com falta</span>
+ ${q?'<span class="days" style="color:var(--blue)">'+icon('FileCheck2')+plural(q,' qualificada',' qualificadas')+'</span>':''}
+ ${p.situation?'<span class="days" data-tip="'+esc(p.situation)+'">'+icon('MessageSquareText')+'Situação</span>':''}</div></div>
+ <div class="actions"><button class="expand" aria-expanded="${open}" data-act="expand">${open?'Fechar faltas':'Ver faltas'}${icon(open?'ChevronUp':'ChevronDown')}</button>
+ <button class="iconBtn message" data-act="message" aria-label="Mensagem para o responsável" data-tip="Preparar mensagem para o responsável">${icon('MessageCircleMore')}</button>
+ <div class="statusWrap">${inactive?'<button class="control" data-act="reactivate">Reativar</button>':`<span class="stateLabel" style="color:${states[s][3]}">${states[s][0]}</span><div class="status">${states.map(([name,i,fill,ring],j)=>`<button class="statusBtn ${s===j?'selected':''}" style="--fill:${fill};--ring:${ring}" data-act="status" data-index="${j}" aria-pressed="${s===j}" data-tip="${name}" aria-label="${name}">${icon(s===j?'Check':i)}</button>`).join('')}</div>`}</div></div></div>
+ ${open?details(p):''}</article>`;
+}
+function details(p){
+ const noDate=p.events.filter(e=>!e.date);
+ const events=[...p.events].sort((a,b)=>(day(b.date||'')+(b.time||'')).localeCompare(day(a.date||'')+(a.time||''))),q=qualified(p);
+ return `<section class="details">
+ <div class="situation">
+ <label class="fieldLabel">Status do contato<select class="field" data-field="state" ${isInactive(p)?'disabled':''}>${options(states.map((s,i)=>[i,s[0]]),state(p))}</select></label>
+ <label class="fieldLabel">Situação do paciente<input class="field" data-field="situation" maxlength="1500" placeholder="Registre o retorno da família ou o próximo passo..." value="${esc(p.situation)}"></label>
+ <button class="control" data-act="message">${icon('MessageCircleMore')}Mensagem</button></div>
+ <div class="actionRow"><button class="textBtn" data-act="report">${icon("FileText")}Relatório do assistido</button><button class="history" data-act="history">${icon('History')}${p.logs?.length?'Histórico • '+esc(p.logs.at(-1).at):'Histórico de contato'}</button>
+ <button class="textBtn ${isInactive(p)?'':'red'}" data-act="${isInactive(p)?'reactivate':'inactive'}">${isInactive(p)?icon('UserRoundCheck')+'Reativar paciente':icon('UserRoundMinus')+'Inativar paciente'}</button></div>
+ <div class="eventHead"><div class="row"><h3>Histórico de faltas</h3><span class="badge">${score(p)}</span>${noDate.length?'<button class="mini" style="color:#f6c576" data-act="missing" data-tip="Ir até a falta sem data">'+icon('CalendarX2')+noDate.length+' sem data</button>':''}</div>
+ <div class="row"><button class="history" id="qCount" data-act="explain" data-tip="Guia assinada na data da ausência">${icon('CircleHelp')}${q} de ${score(p)} ${score(p)===1?'qualificada':'qualificadas'}</button><button class="textBtn" data-act="add">${icon('Plus')}Registrar falta</button></div></div>
+ ${events.map(e=>eventBlock(e,plans(p).length>1)).join('')}</section>`;
+}
+function eventBlock(e,multi){
+ let reason=(e.reason||'Motivo não informado')+(e.just?' • Justificada: '+e.just:''),missing=!e.date||!e.pro||!e.proc||!e.plan;
+ return `<div class="event ${missing?'incomplete':''} ${!e.date?'noDate':''} ${e.qual?'qualified':''}" data-eid="${e.id}">
+ <div class="infoRow"><div class="stamp"><span class="dt">${icon('Clock3')}${esc(e.time||'—')}</span><span class="dt">${icon('CalendarDays')}${esc(e.date||'Sem data')}</span></div>
+ <div class="identity"><div class="procedure">${esc(e.proc||'Procedimento não informado')}</div>
+ <div class="pro">${icon('UserRound')}${esc(e.pro||'Profissional não informado')}${multi&&e.plan?' • '+esc(e.plan):''}</div></div>
+ <div class="row"><button class="info" data-act="reason" data-tip="${esc(reason)}" aria-label="Motivo da falta">${icon('Info')}</button>
+ <button class="noteBtn ${e.note?'noted':''}" data-act="note" aria-expanded="${!!e.note}">${icon('MessageSquareText')}Obs.</button>
+ <label class="qual" data-tip="Guia assinada na data da ausência"><input type="checkbox" data-field="qual" ${e.qual?'checked':''}>Falta qualificada</label>
+ <button class="mini" data-act="edit" aria-label="Editar falta" data-tip="Editar detalhes">${icon('Pencil')}${missing?'Completar':''}</button></div></div>
+ <label class="fieldLabel" ${e.note?'':'hidden'}>Observação da falta<textarea class="field" data-field="note" rows="2" maxlength="3000" placeholder="Adicione uma observação (opcional)">${esc(e.note)}</textarea></label></div>`;
+}
+
+
+
+const modal=$('modal');
+function show(title,body,action='',fn=null,danger=false){
+ modal.classList.remove('wide');$('tip').hidden=true;
+ modal.innerHTML=`<div class="actionRow"><h2 id="heading">${esc(title)}</h2><button class="iconBtn" data-act="close" aria-label="Fechar">${icon('X')}</button></div>
+ <form id="dialogForm" class="dialogBody">${body}${action?`<div class="actionRow"><button type="button" class="control" data-act="close">Cancelar</button><button type="submit" class="control ${danger?'danger':'primary'}">${esc(action)}</button></div>`:''}</form>`;
+ $('dialogForm').onsubmit=ev=>{ev.preventDefault();if(!fn||fn()!==false)modal.close()};
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+function warn(message){show('Confira os dados','<p>'+esc(message)+'</p>')}
+const brDate=(time=new Date())=>time.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
+function record(p,label,contact=false){
+ const time=new Date();
+ const row={at:brDate(time)+', '+time.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}),iso:time.toISOString(),label,contact,situation:p.situation||'',status:state(p)};
+ (p.logs??=[]).push(row);return row;
+}
+function applyStatus(p,index,situation,contact){
+ const prev=state(p),old=p.situation||'';
+ p.state=index;p.situation=situation;
+ const rec=record(p,states[index][0],contact);save();
+ if(!belongs(p,view))expanded=null;
+ render();
+ toast('Status alterado para “'+states[index][0]+'”.',()=>{
+  rec.undone=true;p.state=prev;p.situation=old;record(p,'Alteração desfeita. '+states[prev][0]);save();render()
+ });
+}
+function changeStatus(p,index){
+ if(isInactive(p))return;
+ show('Atualizar acompanhamento',`<strong>${esc(p.name)}</strong>
+ <label class="fieldLabel">Status do assistido<select class="field" id="newState">${options(states.map((s,i)=>[i,s[0]]),index)}</select></label>
+ <label class="fieldLabel">Situação do assistido<textarea autofocus rows="4" class="field" id="newSituation" maxlength="1500" placeholder="Descreva a conversa, o retorno ou o próximo passo...">${esc(p.situation)}</textarea></label>
+ <label class="row"><input id="didContact" type="checkbox" ${[1,2].includes(index)?'checked':''}>Houve contato com o responsável agora</label>
+ <p>A data, o horário e a situação ficarão no histórico. Marque o contato somente se ele ocorreu.</p>`,'Salvar acompanhamento',()=>applyStatus(p,+$('newState').value,$('newSituation').value.trim(),$('didContact').checked));
+ $('newState').onchange=()=>{$('didContact').checked=[1,2].includes(+$('newState').value)};
+ $('newSituation').select();
+}
+
+function activation(p){
+ const off=isInactive(p);
+ show(off?'Reativar paciente?':'Inativar paciente?',`<p><strong>${esc(p.name)}</strong></p><p>${off?'O paciente voltará para a lista de ativos com status pendente neste período.':'O paciente sairá das listas de ativos e de contato em todos os períodos. Os registros ficam disponíveis em Inativos e você pode reativá-lo.'}</p><label class="fieldLabel">Situação ou motivo (opcional)<textarea class="field" id="why" maxlength="600"></textarea></label>`,off?'Reativar':'Inativar',()=>{
+ if(off){delete db.inactive['n:'+p.key];p.state=0}else db.inactive['n:'+p.key]=true;
+ if($('why').value.trim())p.situation=$('why').value.trim();record(p,(off?'Reativado':'Inativado')+($('why').value?' — '+$('why').value:''));save();expanded=null;render();toast(off?'Paciente reativado.':'Paciente movido para Inativos.');
+ },!off)
+}
+async function copyText(txt,field){
+ try{await navigator.clipboard.writeText(txt)}catch{
+ const el=field||document.createElement('textarea');
+ if(!field){el.value=txt;document.body.append(el)}
+ el.select();const ok=document.execCommand('copy');if(!field)el.remove();
+ if(!ok){if(!field)show('Copiar nome','<textarea readonly class="field">'+esc(txt)+'</textarea>');return false}
+ }return true
+}
+function message(p){
+ const r=report(),q=qualified(p);
+ const txt='Olá! Aqui é da equipe do Espaço Lavorato, unidade Asa Norte. Entre '+r.start+' e '+r.end+', registramos '+plural(score(p),'falta','faltas')+' em '+plural(p.days,'dia','dias')+' nos atendimentos de '+p.name+'. Está tudo bem? Gostaríamos de saber se há alguma dificuldade para comparecer e se podemos ajudar com os próximos horários. Aguardamos seu retorno. Obrigado!';
+ show('Mensagem ao responsável',`<p>Confira os dados e o destinatário antes de enviar pelo canal da clínica.${q?' O total inclui '+plural(q,'falta qualificada','faltas qualificadas')+'.':''}</p><textarea id="msg" class="field" rows="8">${esc(txt)}</textarea>
+ <button type="button" class="control primary" id="copyMessage">${icon('Copy')}Copiar mensagem</button>
+ <p>A cópia não envia a mensagem nem altera o status.</p>${isInactive(p)?'':`<div class="divider"></div><label class="fieldLabel">Após enviar, registre o contato<select class="field" id="after">${options([[1,'Contato realizado'],[2,'Aguardando retorno']],2)}</select></label><label class="fieldLabel">Situação do assistido<textarea id="messageSituation" class="field" maxlength="1500" placeholder="Como foi o contato?">${esc(p.situation)}</textarea></label>`}`,isInactive(p)?'':'Registrar contato',()=>{applyStatus(p,+$('after').value,$('messageSituation').value.trim(),true)});
+ $('copyMessage').onclick=async()=>{$('copyMessage').innerHTML=await copyText($('msg').value,$('msg'))?icon('Check')+'Mensagem copiada':'Selecione o texto e use Ctrl+C'};
+}
+function settings(){
+ show('Prioridade por número de faltas',`<p>Escolha o número mínimo de sessões perdidas para cada faixa. A prioridade baixa (atenção) começa em uma falta.</p>${levels.slice(0,-1).map(([name,ic,cl],i)=>`<label class="fieldLabel ${cl}"><span style="color:var(--tone)">${icon(ic)} ${name}</span><input id="min${i}" class="field" type="number" required min="2" step="1" value="${db.limits[i]}"></label>`).join('')}
+ <button type="button" class="textBtn" id="defaults">Restaurar valores iniciais</button><p>As faltas qualificadas continuam na contagem. A prioridade não inativa pacientes automaticamente.</p><span id="feedback" class="red"></span>`,'Salvar critérios',()=>{
+ const limits=defaults.map((_,i)=>+$('min'+i).value);
+ if(limits[0]<=limits[1]){$('feedback').textContent='O mínimo da prioridade urgente deve ser maior que o da moderada.';return false}
+ db.limits=limits;save();render();toast('Prioridades atualizadas.')});
+ $('defaults').onclick=()=>defaults.forEach((n,i)=>$('min'+i).value=n)
+}
+function editEvent(p,e){
+ const add=!e,r=report();let x=e||{};
+ const field=(id,label,value,extra='')=>`<label class="fieldLabel">${label}<input id="edit${id}" class="field" maxlength="500" value="${esc(value)}" ${extra}></label>`;
+ show(add?'Registrar falta':'Detalhes da falta',`<p><strong>${esc(p.name)}</strong></p>
+ <div class="pair">${field('date','Data',day(x.date||''),'type="date" min="'+day(r.start)+'" max="'+day(r.end)+'" '+(add?'required':''))}${field('time','Horário',x.time,'type="time" '+(add?'required':''))}</div>
+ ${field('plan','Convênio',x.plan||(add&&plans(p).length===1?plans(p)[0]:''))}
+ ${field('pro','Profissional',x.pro)}${field('proc','Procedimento',x.proc)}${field('reason','Motivo da falta',x.reason)}
+ ${field('days','Total de dias com falta no período',p.days,'type="number" min="1" max="'+(score(p)+Number(add))+'" required')}
+ <p>Ajuste o total de dias se houver datas ausentes no relatório.</p><span id="feedback" class="red"></span>`,'Salvar falta',()=>{
+ const patch={};
+ for(const k of ['date','time','plan','pro','proc','reason'])patch[k]=$('edit'+k).value.trim();
+ patch.date=day(patch.date);
+ const future=[...p.events.filter(a=>a!==e),patch],distinct=new Set(future.map(a=>a.date).filter(Boolean)).size,missing=future.filter(a=>!a.date).length;
+ let days=+$('editdays').value;
+ if(!missing)days=distinct;
+ else if(add&&days===p.days&&distinct>days)days=distinct;
+ if(days<distinct||days>distinct+missing){$('feedback').textContent='Confira os dias com falta. As datas permitem entre '+distinct+' e '+(distinct+missing)+' dias.';return false}
+ if(future.slice(0,-1).some(a=>patch.date&&patch.time&&a.date===patch.date&&a.time===patch.time&&a.proc===patch.proc&&a.pro===patch.pro)){$('feedback').textContent='Já existe uma falta com esses dados.';return false}
+ if(add)p.events.push({...patch,id:p.events.length});else {e.sourceKey??=eventKey(e);if(!e.date)e.wasIncomplete=true;Object.assign(e,patch)}
+ p.days=days;save();let old=$('plan').value;
+ fillPlans();if([...$('plan').options].some(o=>o.value===old))$('plan').value=old;
+ render();toast('Falta salva.');
+ })
+}
+function backup(){
+ show('Cópia de segurança',`<p>Os dados são salvos automaticamente no Supabase. Baixe uma cópia antes de restaurar os dados do aplicativo local. Restaurar substitui os dados atuais da nuvem.</p>
+ <button type="button" class="control primary" data-act="download">${icon('Download')}Baixar cópia dos dados</button><button type="button" class="control" data-act="restore">${icon('Upload')}Restaurar uma cópia</button><p>O arquivo contém informações pessoais sem criptografia. Guarde-o em local restrito à equipe autorizada.</p>`)
+}
+function download(){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Faltas-Asa-Norte-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function help(){
+ show('Como funciona',`<p><strong>Prioridade</strong><br>O app conta cada sessão perdida e mostra separadamente os dias com falta. Os cartões de prioridade filtram a aba atual. Altere as faixas no ícone de ajustes.</p>
+ <p><strong>Acompanhamento</strong><br>Use os botões coloridos para mover o paciente ou abra o bloco para registrar a situação. O balão prepara uma mensagem para copiar. Registre o contato depois do envio.</p>
+ ${states.map(([label,ic,color,ring])=>`<div class="row"><span class="statusBtn" style="--fill:${color};display:grid;place-items:center">${icon(ic)}</span>${label}</div>`).join('')}
+ <p><strong>Pacientes ativos</strong><br>Inclui quem aparece no relatório do período e não foi inativado no aplicativo. A identificação entre relatórios usa o nome completo. O relatório de faltas não é o cadastro completo da clínica.</p>
+ <p><strong>Falta qualificada</strong><br>Marque quando a guia foi assinada na data da ausência. Uma falta sem data pode ser completada pelo botão de edição. A planilha original permanece intacta.</p>
+ <p><strong>Dados na nuvem</strong><br>Confira o indicador de salvamento antes de sair. Clique nele para buscar alterações de outro dispositivo. Use o ícone de banco de dados para exportar ou restaurar uma cópia.</p>`)
+}
+function switchReport(i){
+ db.current=i;view=0;pg=1;expanded=null;setFilters();save();render();modal.close();scrollTo(0,0);
+}
+function resetList(){pg=1;expanded=null;renderList()}
+function context(el){const node=el.closest('article'),event=el.closest('.event'),p=node?patients()[+node.dataset.id]:null;return {p,e:event?p.events[+event.dataset.eid]:null,node,event}}
+function changeBlock(p,node){
+ const y=node.getBoundingClientRect().top;
+ node.outerHTML=card(p);const newNode=$('p'+p.id);
+ const delta=newNode.getBoundingClientRect().top-y;
+ if(delta)scrollBy(0,delta);
+}
+document.addEventListener('click',async ev=>{
+ const el=ev.target.closest('[data-act]');if(!el)return;
+ $('tip').hidden=true;
+ const act=el.dataset.act,i=+el.dataset.index,{p,e,node,event}=context(el);
+ if(el.closest('form')&&el.type!=='submit')ev.preventDefault();
+ switch(act){
+ case 'close':modal.close();break;
+ case 'expand':{
+ const other=$('p'+expanded);expanded=expanded===p.id?null:p.id;
+ if(other&&other!==node)other.outerHTML=card(patients()[+other.dataset.id]);
+ changeBlock(p,node);
+ const n=$('p'+p.id);if(expanded!==null&&(n.getBoundingClientRect().top<0||n.getBoundingClientRect().top>innerHeight*.44))n.scrollIntoView({block:'start'});
+ break}
+ case 'copy':if(await copyText(p.name))toast('Nome copiado.');break;
+ case 'message':message(p);break;
+ case 'tab':view=i;$('priority').value='';$('plan').value='';$('search').value='';pg=1;expanded=null;render();{
+ const tab=$('tabs').querySelector('.on');$('tabs').scrollLeft=tab.offsetLeft-$('tabs').offsetLeft-15;
+ }break;
+ case 'metric':$('priority').value=$('priority').value===String(i)?'':String(i);resetList();break;
+ case 'clear':setFilters();resetList();break;
+ case 'page':pg=i;expanded=null;renderList();$('tabs').scrollIntoView();break;
+ case 'report':openReport(p);break;
+ case 'status':changeStatus(p,i);break;
+ case 'history':show('Histórico de contato','<strong>'+esc(p.name)+'</strong>'+(p.logs||[]).slice().reverse().map(a=>'<div><span class="muted">'+esc(a.at)+'</span><div>'+esc(a.label)+(a.contact?' • Contato realizado':'')+'</div><div class="muted">'+esc(a.situation)+'</div></div>').join('')+(p.logs?.length?'':'<p>Nenhum contato registrado.</p>'));break;
+ case 'inactive':case 'reactivate':activation(p);break;
+ case 'note':{const label=event.querySelector('.fieldLabel');label.hidden=!label.hidden;el.setAttribute('aria-expanded',String(!label.hidden));if(!label.hidden)label.querySelector('textarea').focus();break}
+ case 'reason':show('Motivo da falta','<p><strong>'+esc(e.date||'Sem data')+' '+esc(e.time)+'</strong></p><div>'+esc(e.reason||'Motivo não informado na planilha.')+'</div>'+(e.just?'<p>Justificada na planilha: '+esc(e.just)+'</p>':''));break;
+ case 'edit':editEvent(p,e);break;
+ case 'missing':{
+ const target=node.querySelector('.noDate');
+ if(target){target.scrollIntoView({block:'center'});target.querySelector('[data-act=edit]').focus({preventScroll:true});target.animate([{boxShadow:'0 0 0 2px #f6c576'},{boxShadow:'0 0 0 2px transparent'}],1600)}break;
+ }
+ case 'explain':show('Falta qualificada','<p>Marque a opção apenas quando o paciente deixou a guia assinada na data da ausência. A marcação é independente da justificativa e mantém a falta no total do período.</p>');break;
+ case 'add':editEvent(p);break;
+ case 'backup':backup();break;
+ case 'download':download();break;
+ case 'restore':$('json').click();break;
+ case 'settings':settings();break;
+ case 'period':show('Períodos de acompanhamento',db.reports.map((r,j)=>`<button type="button" data-act="switch" data-index="${j}" class="control option">${icon('CalendarDays')}<span>${esc(r.start)} – ${esc(r.end)}<br>${plural(r.list.length,'paciente','pacientes')}</span>${db.current===j?icon('Check'):''}</button>`).join('')+'<button type="button" class="textBtn" data-act="import">'+icon('FileUp')+'Importar outro período</button>');break;
+ case 'switch':switchReport(i);break;
+ case 'import':$('xlsx').click();break;
+ case 'help':help();break;
+ case 'top':scrollTo({top:0,behavior:'smooth'});break;
+ case 'undo':$('toast').hidden=true;undoFn?.();undoFn=null;break;
+ }
+});
+document.addEventListener('change',ev=>{
+ const el=ev.target,{p,e,node}=context(el);
+ if(el.dataset.field==='state'){const v=+el.value;el.value=state(p);changeStatus(p,v)}
+ if(el.dataset.field==='situation'&&p.situation!==(p.logs?.at(-1)?.situation||'')){record(p,'Situação atualizada');save()}
+ if(el.dataset.field==='qual'){
+ e.qual=el.checked;save();changeBlock(p,node);
+ }
+});
+document.addEventListener('input',ev=>{
+ const el=ev.target,{p,e,event}=context(el);
+ if(el.dataset.field==='situation'){p.situation=el.value;save()}
+ if(el.dataset.field==='note'){e.note=el.value;event.querySelector('.noteBtn').classList.toggle('noted',!!e.note);save()}
+});
+$('search').oninput=resetList;
+for(let f of ['plan','priority','order'])$(f).onchange=resetList;
+document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!modal.open&&(!online||session)&&!document.querySelector('#login:not([hidden])')&&!ev.target.matches('input,select,textarea')){ev.preventDefault();$('search').focus()}if(ev.key==='Escape')$('tip').hidden=true});
+function tip(ev){
+ const el=ev.target.closest('[data-tip]'),t=$('tip');if(!el||modal.open){t.hidden=true;return}
+ const b=el.getBoundingClientRect();t.textContent=el.dataset.tip;t.hidden=false;
+ t.style.left=Math.max(6,Math.min(innerWidth-t.offsetWidth-8,b.left+b.width/2-t.offsetWidth/2))+'px';
+ t.style.top=(b.top>t.offsetHeight+12?b.top-t.offsetHeight-8:b.bottom+8)+'px';
+}
+document.addEventListener('mouseover',tip);document.addEventListener('focusin',tip);
+document.addEventListener('mouseout',()=>{$('tip').hidden=true});document.addEventListener('focusout',()=>{$('tip').hidden=true});
+addEventListener('scroll',()=>{$('tip').hidden=true;$('top').hidden=scrollY<600},{passive:true});
+if(!online)addEventListener('storage',ev=>{if(ev.key===key&&ev.newValue!==loaded){locked=true;storageIssue=true;saved();toast('Alterações em outra aba. Recarregue antes de editar.',null,20000)}});
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+if(!online){saved();setFilters();render()}
+if(storageIssue)toast('Dados locais indisponíveis. Confira a cópia de segurança.',null,15000);
+
+
+async function readXlsx(file){
+ if(file.size>18000000)throw Error('O relatório excede 18 MB.');
+ const buf=await file.arrayBuffer(),data=new DataView(buf),u16=n=>data.getUint16(n,true),u32=n=>data.getUint32(n,true),decode=b=>new TextDecoder().decode(b);
+ let pos=buf.byteLength-22;
+ while(pos>=0&&u32(pos)!==0x06054b50)pos--;
+ if(pos<0)throw Error('Selecione um arquivo Excel no formato .xlsx.');
+ const entries=new Map(),count=u16(pos+10);pos=u32(pos+16);
+ for(let i=0;i<count;i++){
+ if(u32(pos)!==0x02014b50)throw Error('Arquivo Excel inválido.');
+ const len=u16(pos+28),name=decode(new Uint8Array(buf,pos+46,len));
+ entries.set(name,{offset:u32(pos+42),size:u32(pos+20),raw:u32(pos+24),method:u16(pos+10)});
+ pos+=46+len+u16(pos+30)+u16(pos+32);
+ }
+ async function xml(name){
+ let item=entries.get(name);if(!item||item.raw>30000000)throw Error('Não foi possível ler a primeira aba do relatório.');
+ let i=item.offset,begin=i+30+u16(i+26)+u16(i+28);
+ const bytes=new Uint8Array(buf,begin,item.size);
+ let str;
+ if(item.method===0)str=decode(bytes);
+ else if(item.method===8){
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')),reader=stream.getReader(),out=new Uint8Array(item.raw);
+ let written=0;
+ for(;;){let {value,done}=await reader.read();if(done)break;if(written+value.byteLength>out.length){await reader.cancel();throw Error('Tamanho do arquivo inválido.')}out.set(value,written);written+=value.byteLength}
+ str=decode(out)
+ }else throw Error('Formato de compactação não suportado.');
+ if(/<!DOCTYPE|<!ENTITY/i.test(str))throw Error('Formato XML não aceito.');
+ const doc=new DOMParser().parseFromString(str,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('Arquivo Excel inválido.');
+ return doc;
+ }
+ const texts=node=>[...node.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('');
+ let strings=[];
+ if(entries.has('xl/sharedStrings.xml'))strings=[...(await xml('xl/sharedStrings.xml')).getElementsByTagNameNS('*','si')].map(texts);
+ const sheet=await xml('xl/worksheets/sheet1.xml'),rows=[];
+ for(const row of sheet.getElementsByTagNameNS('*','row')){
+ const arr=[];
+ for(const cell of row.getElementsByTagNameNS('*','c')){
+ const ref=cell.getAttribute('r')||'';
+ if(!/^[A-J]\d+$/.test(ref))continue;
+ const col=ref.charCodeAt(0)-65,t=cell.getAttribute('t'),value=cell.getElementsByTagNameNS('*','v')[0]?.textContent;
+ let x=t==='s'?strings[+value]:t==='inlineStr'?texts(cell):value;
+ if((!t||t==='n')&&x){
+ if(col===2&&+x>20000&&+x<100000)x=new Date((+x-25569)*86400000).toISOString().slice(0,10).split('-').reverse().join('/');
+ if(col===3&&+x>=0&&+x<1)x=new Date(Math.round(+x*1440)*60000).toISOString().slice(11,16);
+ }
+ if(col!==7)arr[col]=x||'';
+ }
+ if(arr[0]?.startsWith('Total de faltas:'))arr[0]=arr[0].split(' | Dias sem')[0];
+ rows.push(arr);
+ }
+ if(rows.slice(0,3).some(a=>normalize(a[1]).includes('espaco lavorato')&&!normalize(a[1]).includes('asa norte')))throw Error('O relatório pertence a outra unidade. Selecione a planilha da Asa Norte.');
+ return parseReport(rows);
+}
+$('xlsx').onchange=async ev=>{
+ const file=ev.target.files[0];if(!file)return;ev.target.value='';
+ show('Conferindo a planilha','<p>Verificando pacientes e subtotais…</p>');
+ try{
+ const next=await readXlsx(file);
+ if(!modal.open)return;
+ previewImport(next);
+ }catch(err){warn(err.message||'Confira o formato da planilha.')}
+};
+$('json').onchange=async ev=>{
+ const file=ev.target.files[0];if(!file)return;ev.target.value='';
+ try{
+ if(file.size>25000000)throw Error();
+ const copy=valid(JSON.parse(await file.text()));
+ show('Restaurar dados?',`<p>A cópia contém ${plural(copy.reports.length,'período','períodos')}. Ela substituirá as anotações, períodos e configurações atuais na nuvem.</p><button type="button" class="textBtn" data-act="download">Baixar dados atuais antes de restaurar</button>`,'Restaurar dados',()=>{db=copy;switchReport(db.current);toast('Cópia restaurada.')},true);
+ }catch{warn('Selecione uma cópia .json exportada por este aplicativo.')}
+};
+
+
+function historyRows(patient){
+ return (patient.logs||[]).filter(a=>!a.undone).map(a=>({...a,date:String(a.at).slice(0,10),contact:a.contact??/^(Contato realizado|Aguardando retorno|Novo contato)/i.test(a.label)}));
+}
+function reportRows(date,term,kind){
+ const grouped=new Map();
+ for(const r of [...db.reports].sort((a,b)=>day(a.end).localeCompare(day(b.end)))){
+ for(const p of r.list){
+ if(!p.key.includes(normalize(term)))continue;
+ let item=grouped.get(p.key);
+ if(!item){item={name:p.name,events:new Map(),history:[],plans:new Set(),situations:new Set()};grouped.set(p.key,item)}
+ item.status=isInactive(p)?'Inativo':states[state(p)][0];item.current=p.situation||'';
+ for(const v of plans(p))item.plans.add(v);
+ for(const e of p.events){
+ if(date&&date!==e.date)continue;
+ let k=e.date&&e.time?eventKey(e):[r.start,r.end,e.id].join('|');
+ item.events.set(k,e);
+ }
+ for(const a of historyRows(p))item.history.push(a);
+ if(p.situation)item.situations.add(p.situation);
+ }}
+ const rows=[];
+ for(const item of grouped.values()){
+ const history=item.history.filter(a=>!date||a.date===date).sort((a,b)=>String(a.iso||day(a.date)).localeCompare(String(b.iso||day(b.date))));
+ const contact=history.filter(a=>a.contact),previous=item.history.filter(a=>a.contact).at(-1),events=[...item.events.values()];
+ if(kind==='contacts'&&!contact.length||kind==='absence'&&!events.length||kind==='activity'&&!history.length||kind==='all'&&date&&!events.length&&!history.length)continue;
+ const lines=history.map(a=>a.at+' · '+a.label+(a.contact?' (contato)':'')+(a.situation?' — '+a.situation:''));
+ const notes=events.filter(e=>e.note).map(e=>(e.date||'Sem data')+' '+(e.time||'')+' — '+e.note);
+ rows.push([item.name,[...item.plans].join(', ')||'Não informado',String(events.length),String(events.filter(e=>e.qual).length),contact.length?'Sim':'Não',contact.map(a=>a.at).join('\n')||'—',previous?.at||'Sem registro',item.status,item.current||'—',lines.join('\n')||'—',notes.join('\n')||'—']);
+ }
+ return rows.sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));
+}
+function openReport(p){
+ show('Relatório de acompanhamento',`<div class="reportInputs">
+ <label class="fieldLabel">Data<input class="field" type="date" id="onDate" value="${p?'':day(brDate())}"></label>
+ <label class="fieldLabel">Assistido<input type="search" class="field" id="who" list="names" value="${esc(p?.name)}" placeholder="Todos os assistidos" autocomplete="off"></label>
+ <datalist id="names">${[...new Set(db.reports.flatMap(r=>r.list.map(a=>a.name)))].sort().map(n=>'<option value="'+esc(n)+'"></option>').join('')}</datalist>
+ <label class="fieldLabel">Mostrar<select class="field" id="kind"><option value="all">Faltas e acompanhamento</option><option value="contacts">Com contato registrado</option><option value="activity">Com atualização de situação</option><option value="absence">Com falta</option></select></label>
+ </div>
+ <div class="row hidePrint"><button type="button" class="textBtn" id="allDates">Todas as datas</button><button type="button" class="textBtn" id="today">Hoje</button><button type="button" class="textBtn" id="latest">Fim do período</button></div>
+ <div id="reportPreview"></div>
+ <div class="actionRow hidePrint"><button class="control" type="button" id="csv">${icon('Download')}Baixar CSV</button><button type="button" class="control primary" id="print">${icon('FileText')}Imprimir ou salvar PDF</button></div>`);
+ modal.classList.add('wide');
+ let rows,cols;
+ function refresh(){
+ const date=$('onDate').value.split('-').reverse().join('/'),term=$('who').value,kind=$('kind').value;
+ rows=reportRows(date,term,kind);
+ cols=['Assistido','Convênio','Faltas','Qualificadas',date?'Contato em '+date:'Houve contato','Contatos no filtro','Último contato geral','Status atual','Situação atual','Histórico no filtro','Observações de faltas'];
+ const total=rows.filter(r=>r[4]==='Sim').length;
+ $('reportPreview').innerHTML=`<div class="reportTitle"><strong>${esc(date||'Todas as datas')} · ${plural(rows.length,'assistido','assistidos')} · ${total} com contato</strong></div>
+ <p>${date?'O filtro usa as datas de falta e de registro do acompanhamento, no horário de Brasília. Faltas sem data não entram neste recorte.':'Inclui todos os períodos e as faltas sem data.'} “Não” indica ausência de contato registrado no filtro. A situação atual inclui alterações posteriores.</p>
+ <div class="reportList">${rows.map(r=>`<div class="reportCard"><div class="row"><strong>${esc(r[0])}</strong><span class="badge">${esc(r[7])}</span></div>
+ <div class="reportLine">${esc(r[1])} · ${plural(+r[2],'falta','faltas')} · ${r[3]} com guia assinada</div>
+ <div><b>${date?'Contato no dia':'Contato registrado'}</b> · ${r[4]}${r[4]==='Sim'?' ('+esc(r[5].replaceAll('\n',' / '))+')':''} · Último contato geral · ${esc(r[6])}</div>
+ <div><b>Situação atual</b> · ${esc(r[8])}</div>
+ ${r[9]!=='—'?'<div class="timeline">'+esc(r[9])+'</div>':''}
+ ${r[10]!=='—'?'<div class="timeline">Observações de faltas\n'+esc(r[10])+'</div>':''}</div>`).join('')||'<div class="empty">Nenhum registro neste filtro. Escolha outra data ou consulte todas as datas.</div>'}</div>`;
+ $('csv').disabled=$('print').disabled=!rows.length;
+ }
+ $('allDates').onclick=()=>{$('onDate').value='';refresh()};$('today').onclick=()=>{$('onDate').value=day(brDate());refresh()};$('latest').onclick=()=>{$('onDate').value=day(report().end);refresh()};
+ for(const id of ['onDate','who','kind'])$(id).oninput=refresh;
+ $('csv').onclick=()=>{
+ const quote=v=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"';
+ const csv=[cols,...rows].map(r=>r.map(quote).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Acompanhamento-'+($('onDate').value||'todos')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+ $('print').onclick=()=>{
+ const out=document.createElement('section');out.id='printArea';out.innerHTML='<h2>Espaço Lavorato • Relatório de acompanhamento</h2><p>'+esc($('kind').selectedOptions[0].textContent)+'</p>'+$('reportPreview').innerHTML;
+ document.body.append(out);try{window.print()}finally{out.remove()}
+ };refresh();
+}
+
+function eventKey(e){return JSON.stringify([e.date,e.time||'',normalize(e.pro),normalize(e.proc),normalize(e.plan)])}
+function mergeReport(r,next){
+ const merged=structuredClone(r),byKey=new Map(merged.list.map(p=>[p.key,p]));
+ let added=0,addedPeople=0,reopened=0,uncertain=0;
+ for(const fresh of next.list){
+ const old=byKey.get(fresh.key);
+ if(!old){merged.list.push({...fresh,id:merged.list.length});added+=fresh.events.length;addedPeople++;continue}
+ const existing=new Set(old.events.map(e=>e.sourceKey||eventKey(e)));
+ const startCount=old.events.length,missing=old.events.filter(e=>!e.date),prevDates=new Set(old.events.map(e=>e.date).filter(Boolean));
+ let extra=0;
+ for(const e of fresh.events){
+ if(!e.date){
+ if(missing.length||old.events.some(a=>a.wasIncomplete))continue;
+ if(day(next.start)<=day(r.end)&&day(next.end)>=day(r.start)&&old.events.length>=fresh.events.length)continue;
+ }else if(existing.has(eventKey(e))||old.events.some(a=>eventKey(a)===eventKey(e)))continue;
+ if(e.date&&missing.length&&day(e.date)>=day(r.start)&&day(e.date)<=day(r.end)){uncertain++;continue}
+ old.events.push({...e,id:old.events.length});added++;
+ if(e.date&&!prevDates.has(e.date)){prevDates.add(e.date);extra++}
+ }
+ const distinct=new Set(old.events.filter(e=>e.date).map(e=>e.date)).size;
+ old.days=Math.min(old.events.length,Math.max(distinct,old.days+extra,fresh.days));
+ if(old.events.length>startCount&&state(old)===3&&!isInactive(old)){
+ old.state=0;record(old,'Reaberto por nova falta');reopened++;
+ }
+ }
+ if(day(next.start)<day(merged.start))merged.start=next.start;
+ if(day(next.end)>day(merged.end))merged.end=next.end;
+ return {merged,added,addedPeople,reopened,uncertain};
+}
+function previewImport(next){
+ const candidates=db.reports.filter(r=>day(next.start)<=day(r.end)&&day(next.end)>=day(r.start));
+ if(candidates.length>1)throw Error('A planilha cruza mais de um período já cadastrado. Importe um período por vez.');
+ const current=candidates[0]||report(),idx=db.reports.indexOf(current);
+ const {merged,added,addedPeople,reopened,uncertain}=mergeReport(current,next);
+ const total=next.list.reduce((n,p)=>n+p.events.length,0),missing=next.list.flatMap(p=>p.events).filter(e=>!e.date).length;
+ const same=next.start===current.start&&next.end===current.end;
+ const summary=`<p><strong>${esc(next.start)} – ${esc(next.end)}</strong><br>${plural(next.list.length,'assistido','assistidos')} · ${plural(total,'falta','faltas')} · ${missing} sem data</p>`;
+ const warnings=uncertain?`<p class="red">${uncertain} sessões podem coincidir com registros sem data. Elas não serão adicionadas. Complete as datas pendentes e reimporte o arquivo.</p>`:'';
+ if(!added&&candidates.length){
+ show(same?'Período já cadastrado':'Nenhuma falta nova',summary+warnings+'<p>Os registros e as anotações existentes serão mantidos.</p>','Abrir período existente',()=>switchReport(idx));return
+ }
+ show('Importar planilha',summary+(candidates.length?'':`<label class="fieldLabel">Como importar<select id="mode" class="field"><option value="merge">Somar ao período de ${esc(current.start)} a ${esc(current.end)}</option><option value="new">Abrir período separado</option></select></label>`)+
+ `<div id="mergeDetails"><p><strong>${added} novas faltas · ${addedPeople} novos assistidos</strong></p><p>${reopened} casos resolvidos serão reabertos por nova falta. Os registros de contato e observações serão mantidos. Repetições identificadas pelo nome, data, hora, convênio, profissional e procedimento não serão somadas.</p>${warnings}</div>
+ <p id="separate" hidden>O novo período começa com os assistidos pendentes. O histórico dos períodos anteriores continua disponível em Relatórios.</p>`,'Importar',()=>{
+ if($('mode')?.value==='new'){db.reports.push(next);switchReport(db.reports.length-1)}
+ else{db.reports[idx]=merged;switchReport(idx)}
+ toast('Planilha importada.');
+ });
+ if($('mode'))$('mode').onchange=()=>{$('mergeDetails').hidden=$('mode').value==='new';$('separate').hidden=!$('mergeDetails').hidden};
+}
+
+const api='https://snknxxzkfsuiexmtqmwg.supabase.co',pub='sb_publishable_JqPE-uY4V40v3kPucBLBdA_Ek3QTYf7';
+let session=null,refreshing=null,dirty=false,doing=false,pending=null,retry,conflict=false,lastSave=null,versions=new Map(),idleTimer,errCount=0;
+const loginForm=$('signin');
+async function cloudCall(path,body,token,method='POST'){
+ const response=await fetch(api+path,{method,headers:{'Content-Type':'application/json',apikey:pub,...(token?{Authorization:'Bearer '+token}:{})},referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
+ if(response.status===204)return null;
+ const data=await response.json();
+ if(!response.ok){let err=Error('Falha de acesso');err.status=response.status;err.code=data.code;throw err}
+ return data;
+}
+async function renew(){
+ if(!session)throw Error('Faça login');
+ if(Date.now()<session.expires_at*1000-120000)return session.access_token;
+ refreshing??=cloudCall('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}).then(s=>(session=s)).finally(()=>refreshing=null);
+ await refreshing;return session.access_token;
+}
+async function rpc(name,payload={}){return cloudCall('/rest/v1/rpc/'+name,payload,await renew())}
+function indicate(label,error=false){
+ $('saved').className=error?'error':'';
+ $('saved').innerHTML=icon(error?'TriangleAlert':(label.startsWith('Salvo')?'CheckCheck':'Database'))+esc(label);
+ $('saved').title=error?'Clique para ver os detalhes':label;
+}
+function docs(obj){
+ const all=new Map();
+ const catalog={version:obj.version,limits:obj.limits,inactive:obj.inactive,reports:obj.reports.map(({start,end,list})=>({start,end,count:list.length}))};
+ all.set('catalog',catalog);obj.reports.forEach((r,i)=>r.list.forEach((p,j)=>all.set(i+':'+j,p)));
+ return all;
+}
+async function loadCloud(){
+ const raw=await rpc('ler_faltas');
+ if(!raw.catalog)throw Error('restricted');
+ let meta=raw.catalog[1],next={...meta,current:meta.reports.length-1,reports:meta.reports.map(({start,end,count},i)=>({start,end,list:Array.from({length:count},(_,j)=>raw[i+':'+j][1])}))};
+ db=valid(next);
+ versions=new Map(Object.entries(raw).map(([k,[id,value]])=>[k,{id,text:JSON.stringify(value)}]));
+ for(const [k,value] of docs(db))versions.get(k).text=JSON.stringify(value);
+ indicate('Salvo na nuvem');
+}
+function cloudSave(){
+ if(!session)return;
+ dirty=true;if(conflict)return;
+ indicate('Salvando…');clearTimeout(retry);retry=setTimeout(flush,450);
+}
+async function flush(){
+ if(doing||conflict||!session)return;
+ clearTimeout(retry);doing=true;
+ try{
+ while(pending||dirty){
+ if(!pending){
+ const items=[];
+ for(const [k,v] of docs(db)){
+ const text=JSON.stringify(v),before=versions.get(k);
+ if(text!==before?.text)items.push([k,before?.id||null,crypto.randomUUID(),JSON.parse(text)]);
+ }
+ dirty=false;if(!items.length)break;
+ pending=items;
+ }
+ const count=await rpc('gravar_faltas',{alteracoes:pending});
+ if(count!==pending.length)throw Error('Falha');
+ for(const [k,prev,id,obj] of pending)versions.set(k,{id,text:JSON.stringify(obj)});
+ pending=null;lastSave=new Date();errCount=0;
+ }
+ indicate('Salvo na nuvem');
+ }catch(e){
+ conflict=e.code==='40001';
+ indicate(conflict?'Conflito de edição':'Pendente de envio',true);
+ if(!conflict){errCount++;retry=setTimeout(flush,Math.min(30000,1500*2**Math.min(errCount,5)))}
+ if(conflict||errCount===1)cloudInfo();
+ }finally{doing=false}
+}
+function cloudInfo(){
+ if(!session||modal.open)return;
+ if(conflict)show('Outra sessão alterou este registro','<p>O envio foi interrompido para não sobrescrever as alterações da outra sessão. Baixe uma cópia das edições locais antes de recarregar. Depois, confira o registro e reaplique apenas as mudanças necessárias.</p><button class="control" data-act="download" type="button">Baixar cópia local</button>','Recarregar dados da nuvem',()=>{dirty=false;pending=null;location.reload()});
+ else if(dirty||pending)show('Salvamento em andamento','<p>Existem alterações que ainda não chegaram à nuvem. Mantenha esta guia aberta até a confirmação. Se a conexão falhar, o envio será repetido.</p><button type="button" class="control" data-act="download">Baixar cópia local</button>','Tentar agora',()=>{flush()});
+ else show('Salvo na nuvem','<p>Os registros foram sincronizados com o Supabase. Para ver alterações de outro dispositivo, atualize a lista.</p>','Atualizar lista',()=>{syncLatest()});
+}
+async function syncLatest(){
+ if(dirty||pending||doing||modal.open&&modal.querySelector('textarea'))return;
+ document.querySelector('main').inert=true;document.querySelector('header').inert=true;
+ try{const idx=db.current;await loadCloud();db.current=Math.min(idx,db.reports.length-1);setFilters();expanded=null;render();toast('Lista atualizada.')}catch{toast('Não foi possível atualizar. Confira a conexão.')}finally{document.querySelector('main').inert=false;document.querySelector('header').inert=false}
+}
+async function start(){
+ await loadCloud();setFilters();render();
+ $('login').hidden=true;loginForm.reset();document.querySelector('header').hidden=false;document.querySelector('main').hidden=false;
+ resetIdle();
+}
+function resetIdle(){
+ clearTimeout(idleTimer);if(!session||!$('login').hidden)return;
+ idleTimer=setTimeout(()=>{if(dirty||pending||doing){flush();resetIdle()}else signOut()},30*60*1000);
+}
+async function signOut(){
+ if(dirty||pending||doing){cloudInfo();return}
+ const token=session?.access_token;session=null;
+ document.querySelector('main').hidden=true;document.querySelector('header').hidden=true;
+ modal.close();$('toast').hidden=true;$('tip').hidden=true;
+ try{if(token)await cloudCall('/auth/v1/logout?scope=local',{},token)}catch{}finally{location.reload()}
+}
+function updatePass(first){
+ show(first?'Crie sua senha':'Alterar senha',`<p>Escolha uma senha exclusiva com 12 caracteres ou mais. Guarde-a em local seguro.</p><label class="fieldLabel">Nova senha<input id="pass1" class="field" autocomplete="new-password" type="password" required minlength="12" maxlength="72"></label><label class="fieldLabel">Repita a senha<input id="pass2" class="field" autocomplete="new-password" type="password" required minlength="12" maxlength="72"></label><p class="red" id="passError"></p>`,'Salvar senha',()=>{
+ const pass=$('pass1').value;
+ if(pass!==$('pass2').value||new TextEncoder().encode(pass).length>72||/^(.)\1+$/.test(pass)){$('passError').textContent='Confira as duas senhas. Use até 72 bytes e evite repetições.';return false}
+ const btn=modal.querySelector('[type=submit]');btn.disabled=true;
+ (async()=>{
+ try{
+ const user=await cloudCall('/auth/v1/user',{password:pass,data:{senha_configurada:true}},await renew(),'PUT');
+ session.user=user;modal.close();if(first)await start();toast('Senha alterada.');
+ }catch(e){btn.disabled=false;if(modal.open)$('passError').textContent='Não foi possível alterar. Escolha uma senha diferente ou entre novamente.';else location.reload()}
+ })();return false
+ });
+}
+loginForm.onsubmit=async ev=>{
+ ev.preventDefault();$('enter').disabled=true;$('loginError').textContent='';$('enter').textContent='Entrando…';
+ try{
+ session=await cloudCall('/auth/v1/token?grant_type=password',{email:$('loginEmail').value.trim(),password:$('loginPass').value});
+ $('loginPass').value='';
+ const members=await cloudCall('/rest/v1/equipe_faltas?select=id',undefined,session.access_token,'GET');
+ if(!members?.length)throw Error('restricted');
+ if(!session.user.user_metadata?.senha_configurada)updatePass(true);else await start();
+ }catch(e){session=null;$('loginError').textContent=e.status===429?'Muitas tentativas. Aguarde alguns minutos.':e.status===400||e.status===401?'E-mail ou senha inválidos.':e.message==='restricted'?'Conta sem acesso a esta unidade.':'Não foi possível conectar. Confira a rede e tente novamente.'}
+ finally{$('enter').disabled=false;$('enter').textContent='Entrar'}
+};
+$('saved').onclick=cloudInfo;$('exit').onclick=signOut;$('account').onclick=()=>updatePass(false);
+addEventListener('online',()=>{if(dirty||pending)flush()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)flush()});
+for(const ev of ['pointerdown','keydown','scroll'])addEventListener(ev,resetIdle,{passive:true});
+addEventListener('beforeunload',e=>{if(pending||dirty){e.preventDefault();e.returnValue=''}});
+addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()});
+
+
+</script>
+<!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body></html>
