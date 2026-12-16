@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Oop2pkEDIAVQCSWiJdY3Ab2tL5M8yEbvdnqZrhmSG44='; connect-src https://snknxxzkfsuiexmtqmwg.supabase.co; object-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-3Aqls8Y20hFGoYrD65RYYPIy3dp3iUWPUuZrte2Qsf8='; connect-src https://snknxxzkfsuiexmtqmwg.supabase.co; object-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Controle de faltas • Espaço Lavorato</title>
 <style>:root{--bg:#090f1c;--nav:#0e1626;--surface:#111b2e;--line:#27364e;--sub:#9cacc5;--text:#f2f6ff;--blue:#67a3ff;--green:#4bd898;color-scheme:dark;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);scroll-padding-top:18px}
 *{box-sizing:border-box}
@@ -207,9 +207,27 @@ h1{font-size:25px}.headline{gap:15px;margin:21px 0 15px}.tools{width:100%}.headl
 #didContact{width:17px;height:17px;accent-color:#367fff}
 dialog.wide{width:min(960px,96%)}
 .reportInputs{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:12px}
-.reportTitle{font-size:16px;margin:3px 0 5px}
+.reportTitle,.reportHead,.counts,.reportSummary{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+.reportTitle{font-size:16px;margin:0 0 8px;justify-content:space-between}
+.reportTitle span{font-size:12px;color:#a5b8d8}
+.reportHead{justify-content:space-between;font-size:14px}
+.reportHead .badge{flex-shrink:0}
+.reportSummary{margin-bottom:9px;gap:6px}
+.reportSummary span{font-size:13px;background:#1b2b43;color:#cbdcf4;padding:5px 10px;border-radius:6px;font-weight:550}
+.reportSummary span:last-child,.counts .hasGuide{color:#93c7ff;background:#12335d}
+.counts{margin:8px 0;gap:6px}
+.counts>*{padding:3px 8px;font-size:12.5px;background:#0c182a;border:1px solid #324868;border-radius:6px}
+.counts .hasGuide,.guideRow b{display:inline-flex;align-items:center;gap:5px}
+.guideRow{margin-top:9px;padding:7px 10px;border:1px solid #344561;border-left:3px solid #5676a4;background:#0d192c;border-radius:7px;color:#cad9ec;break-inside:avoid}
+.guideRow.signed{border-color:#26507d;border-left-color:#509afa;background:#102743}
+.signed b{color:#91caff}
+.guideRow svg.ic,.hasGuide svg.ic{width:15px;height:15px}
+.wide .dialogBody{grid-template-columns:minmax(0,1fr);gap:11px}
+.wide .dialogBody p{font-size:12.5px}
+.wide .dialogBody #scope{width:auto;max-width:100%;min-height:32px;padding:5px 9px}
+#pendingHint{background:#1a2d49;padding:9px 12px;border-radius:8px;color:#c3dcff}
 .reportCard{border:1px solid #304661;background:#132038;padding:14px;border-radius:10px;font-size:13px;line-height:1.7;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.reportCard{white-space:normal}.reportCard>div{white-space:pre-wrap}
+.reportCard{white-space:normal}.reportCard .noteLine,.reportCard .timeline{white-space:pre-wrap}
 .reportLine,.timeline{color:#b4c7e2}
 .timeline{border-top:1px solid #2d405d;margin-top:9px;padding-top:8px}
 .reportList{max-height:42dvh;overflow:auto;margin-top:10px}
@@ -222,12 +240,17 @@ dialog.wide{width:min(960px,96%)}
 #saved.error{font-size:12px;max-width:180px}
 #saved.error svg{flex-shrink:0}
 #printArea{display:none}
+@media(max-width:580px){dialog.wide{padding:15px}.wide .dialogBody .actionRow{flex-wrap:wrap}.wide .dialogBody .actionRow button{flex:auto}.reportSummary{gap:4px}.reportSummary span{font-size:12px}.reportCard{padding:10px}.wide .actionRow h2{font-size:16px;flex:1}}
 @media(max-width:1000px){.headline{flex-wrap:wrap}.tools{flex-wrap:wrap}.reportInputs{grid-template-columns:1fr 1fr}.reportInputs label:nth-child(2){grid-row:2;grid-column:1/-1}}
 @media(max-width:580px){.headline .tools #period{order:-1;flex:1 0 100%}.reportInputs{display:flex;flex-direction:column}.bar .unit{display:none}.reportList{max-height:none}.bar .iconBtn{flex-shrink:0}.bar{gap:4px}.bar .brand{font-size:14px}.bar .logo{width:27px;height:27px}.bar .logo svg{width:20px}#saved.error{max-width:70px;font-size:10px}}
 @media print{
  body>*:not(#printArea),dialog,.wide[open],dialog::backdrop{display:none!important;background:transparent!important}
  html,body,#printArea,#printArea *{background:#fff!important;color:#111!important;overflow:visible!important;max-height:none!important;box-shadow:none!important;font-size:10pt}
  #printArea{display:block!important}#printArea h2{font-size:16pt}#printArea .reportCard{break-inside:avoid;border:1px solid #abb6c5;padding:10px;line-height:1.45}#printArea .timeline{border-color:#bdc9d7}
+ #printArea .badge,#printArea .counts>*,#printArea .reportSummary span{border:1px solid #a3b3cc}
+ #printArea .reportCard .guideRow{border:1px solid #a3b3cc;border-left:3px solid #325986}
+ #printArea .guideRow.signed b{font-weight:800}
+ #printArea .reportList{overflow:visible!important}
  @page{size:A4;margin:14mm}
 }
 </style>
@@ -277,18 +300,38 @@ dialog.wide{width:min(960px,96%)}
 const online=true;
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), icon=n=>'<svg class="ic" aria-hidden="true"><use href="#i'+n+'"/></svg>';
 const normalize=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
-const plural=(n,s,p)=>n+' '+(n===1?s:p), day=s=>s.split('/').reverse().join('-');
+const plural=(n,s,p)=>n+' '+(n===1?s:p);
+// A planilha usa dia/mês/ano. O campo de data do navegador retorna ano-mês-dia.
+function dateBR(value){
+ const s=String(value??'').trim();
+ const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ const local=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+ if(!iso&&!local)return '';
+ const [d,m,y]=iso?[iso[3],iso[2],iso[1]]:local.slice(1);
+ const check=new Date(Date.UTC(+y,+m-1,+d));
+ if(check.getUTCFullYear()!==+y||check.getUTCMonth()!==+m-1||check.getUTCDate()!==+d)return '';
+ return d.padStart(2,'0')+'/'+m.padStart(2,'0')+'/'+y;
+}
+const day=value=>dateBR(value).split('/').reverse().join('-');
+function timeHHMM(value){
+ const s=String(value??'').trim(),match=s.match(/^(\d|[01]\d|2[0-3]):([0-5]\d)(?::00)?$/);
+ return match?match[1].padStart(2,'0')+':'+match[2]:s;
+}
 function parseReport(rows){
  const h=rows.findIndex(a=>normalize(a[0])==='assistido'&&normalize(a[1])==='convenio'&&normalize(a[2])==='data'&&normalize(a[8])==='motivo da falta');
  const dates=rows.slice(0,h).flat().join(' ').match(/\d{2}\/\d{2}\/\d{4}/g);
- if(h<0||!dates||dates.length<2)throw Error('Use o relatório de faltas com o período no título e as colunas de Assistido a Justificada.');
+ if(h<0||!dates||dates.length<2||!day(dates[0])||!day(dates[1])||day(dates[0])>day(dates[1]))throw Error('Use o relatório de faltas com o período no título e as colunas de Assistido a Justificada.');
  const list=[], byName=new Set();let group=[];
  const finish=(count,days)=>{
   if(!group.length||count!==group.length||!days||days>count)throw Error('Os totais não correspondem às linhas do relatório. Verifique o arquivo.');
   const name=group[0][0],key=normalize(name);
   if(byName.has(key)||group.some(a=>normalize(a[0])!==key))throw Error('Confira os nomes e os subtotais de cada paciente no relatório.');
   byName.add(key);
-  const events=group.map((a,i)=>({id:i,date:a[2]||(dates[0]===dates[1]?dates[0]:''),time:a[3],plan:a[1],pro:a[5],proc:a[6],reason:a[8],just:a[9]}));
+  const events=group.map((a,i)=>{
+   const date=dateBR(a[2]);
+   if(a[2]&&(!date||day(date)<day(dates[0])||day(date)>day(dates[1])))throw Error('Há uma data inválida ou fora do período. Confira a planilha antes de importar.');
+   return {id:i,date:date||(dates[0]===dates[1]?dates[0]:''),time:timeHHMM(a[3]),plan:a[1],pro:a[5],proc:a[6],reason:a[8],just:a[9]};
+  });
   list.push({name,key,events,days,id:list.length});group=[];
  };
  for(let a of rows.slice(h+1)){
@@ -314,6 +357,19 @@ function valid(x){
  for(const r of x.reports){
  if(!r||![r.start,r.end].every(s=>/^\d\d\/\d\d\/\d{4}$/.test(s))||!Array.isArray(r.list)||!r.list.length)throw Error('Período inválido.');
  r.list.forEach((p,i)=>{if(!p||typeof p.name!=='string'||p.key!==normalize(p.name)||p.id!==i||!Array.isArray(p.events)||!p.events.length||p.events.some((e,j)=>!e||e.id!==j||[e.date,e.time,e.pro,e.proc,e.reason,e.plan,e.note].some(v=>v!=null&&typeof v!=='string'))||!Number.isInteger(p.days)||![0,1,2,3].includes(p.state??0))throw Error('Dados de paciente inválidos.')});
+  for(const p of r.list){
+   if(p.logs!=null&&(!Array.isArray(p.logs)||p.logs.some(a=>!a||typeof a.at!=='string'||typeof a.label!=='string')))throw Error('Histórico de acompanhamento inválido.');
+   let corrected=false;
+   for(const e of p.events){
+    const normalized=dateBR(e.date);
+    if(normalized&&normalized!==e.date){e.date=normalized;corrected=true}
+    if(e.time)e.time=timeHHMM(e.time);
+   }
+   if(corrected){
+    const n=new Set(p.events.map(e=>e.date).filter(Boolean)).size;
+    p.days=Math.max(1,n,Math.min(p.days,n+p.events.filter(e=>!e.date).length));
+   }
+  }
  }
  return x;
 }
@@ -453,8 +509,10 @@ function changeStatus(p,index){
  <label class="fieldLabel">Status do assistido<select class="field" id="newState">${options(states.map((s,i)=>[i,s[0]]),index)}</select></label>
  <label class="fieldLabel">Situação do assistido<textarea autofocus rows="4" class="field" id="newSituation" maxlength="1500" placeholder="Descreva a conversa, o retorno ou o próximo passo...">${esc(p.situation)}</textarea></label>
  <label class="row"><input id="didContact" type="checkbox" ${[1,2].includes(index)?'checked':''}>Houve contato com o responsável agora</label>
- <p>A data, o horário e a situação ficarão no histórico. Marque o contato somente se ele ocorreu.</p>`,'Salvar acompanhamento',()=>applyStatus(p,+$('newState').value,$('newSituation').value.trim(),$('didContact').checked));
- $('newState').onchange=()=>{$('didContact').checked=[1,2].includes(+$('newState').value)};
+ <p id="pendingHint">Enquanto estiver pendente, o assistido ficará fora dos relatórios. O histórico será preservado.</p>
+ <p>Marque o contato somente se ele ocorreu.</p>`,'Salvar acompanhamento',()=>applyStatus(p,+$('newState').value,$('newSituation').value.trim(),$('didContact').checked));
+ $('newState').onchange=()=>{const s=+$('newState').value;$('didContact').checked=[1,2].includes(s);$('pendingHint').hidden=s!==0};
+ $('newState').onchange();
  $('newSituation').select();
 }
 
@@ -500,13 +558,14 @@ function editEvent(p,e){
  <p>Ajuste o total de dias se houver datas ausentes no relatório.</p><span id="feedback" class="red"></span>`,'Salvar falta',()=>{
  const patch={};
  for(const k of ['date','time','plan','pro','proc','reason'])patch[k]=$('edit'+k).value.trim();
- patch.date=day(patch.date);
+ patch.date=dateBR(patch.date);
+ patch.time=timeHHMM(patch.time);
  const future=[...p.events.filter(a=>a!==e),patch],distinct=new Set(future.map(a=>a.date).filter(Boolean)).size,missing=future.filter(a=>!a.date).length;
  let days=+$('editdays').value;
  if(!missing)days=distinct;
  else if(add&&days===p.days&&distinct>days)days=distinct;
  if(days<distinct||days>distinct+missing){$('feedback').textContent='Confira os dias com falta. As datas permitem entre '+distinct+' e '+(distinct+missing)+' dias.';return false}
- if(future.slice(0,-1).some(a=>patch.date&&patch.time&&a.date===patch.date&&a.time===patch.time&&a.proc===patch.proc&&a.pro===patch.pro)){$('feedback').textContent='Já existe uma falta com esses dados.';return false}
+ if(future.slice(0,-1).some(a=>patch.date&&patch.time&&eventKey(a)===eventKey(patch)&&(!e||eventKey(e)!==eventKey(patch)))){$('feedback').textContent='Já existe uma falta com esses dados.';return false}
  if(add)p.events.push({...patch,id:p.events.length});else {e.sourceKey??=eventKey(e);if(!e.date)e.wasIncomplete=true;Object.assign(e,patch)}
  p.days=days;save();let old=$('plan').value;
  fillPlans();if([...$('plan').options].some(o=>o.value===old))$('plan').value=old;
@@ -562,7 +621,7 @@ document.addEventListener('click',async ev=>{
  case 'page':pg=i;expanded=null;renderList();$('tabs').scrollIntoView();break;
  case 'report':openReport(p);break;
  case 'status':changeStatus(p,i);break;
- case 'history':show('Histórico de contato','<strong>'+esc(p.name)+'</strong>'+(p.logs||[]).slice().reverse().map(a=>'<div><span class="muted">'+esc(a.at)+'</span><div>'+esc(a.label)+(a.contact?' • Contato realizado':'')+'</div><div class="muted">'+esc(a.situation)+'</div></div>').join('')+(p.logs?.length?'':'<p>Nenhum contato registrado.</p>'));break;
+ case 'history':show('Histórico de contato','<strong>'+esc(p.name)+'</strong>'+historyRows(p).reverse().map(a=>'<div><span class="muted">'+esc(a.at)+'</span><div>'+esc(a.label)+(a.contact&&a.label!=='Contato realizado'?' • Contato realizado':'')+'</div><div class="muted">'+esc(a.situation)+'</div></div>').join('')+(p.logs?.length?'':'<p>Nenhum contato registrado.</p>'));break;
  case 'inactive':case 'reactivate':activation(p);break;
  case 'note':{const label=event.querySelector('.fieldLabel');label.hidden=!label.hidden;el.setAttribute('aria-expanded',String(!label.hidden));if(!label.hidden)label.querySelector('textarea').focus();break}
  case 'reason':show('Motivo da falta','<p><strong>'+esc(e.date||'Sem data')+' '+esc(e.time)+'</strong></p><div>'+esc(e.reason||'Motivo não informado na planilha.')+'</div>'+(e.just?'<p>Justificada na planilha: '+esc(e.just)+'</p>':''));break;
@@ -688,98 +747,217 @@ $('json').onchange=async ev=>{
 };
 
 
+// Faltas e registros de acompanhamento têm datas independentes.
 function historyRows(patient){
- return (patient.logs||[]).filter(a=>!a.undone).map(a=>({...a,date:String(a.at).slice(0,10),contact:a.contact??/^(Contato realizado|Aguardando retorno|Novo contato)/i.test(a.label)}));
+ return (patient.logs||[]).filter(a=>!a.undone).map(a=>{
+  const time=new Date(a.iso||'');
+  const validTime=Number.isFinite(time.getTime());
+  const date=validTime?brDate(time):dateBR(a.at.split(/[, ]/)[0]);
+  const clock=validTime?time.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}):timeHHMM(a.at.match(/\d{1,2}:\d{2}/)?.[0]);
+  const stamp=day(date)+'T'+(clock||'00:00')+':'+(validTime?time.toISOString().slice(17,23):'00.000');
+  return {...a,date,stamp,at:date&&clock?date+', '+clock:a.at,contact:a.contact??/^(Contato realizado|Aguardando retorno|Novo contato)/i.test(a.label)};
+ }).sort((a,b)=>a.stamp.localeCompare(b.stamp));
 }
-function reportRows(date,term,kind){
- const grouped=new Map();
- for(const r of [...db.reports].sort((a,b)=>day(a.end).localeCompare(day(b.end)))){
- for(const p of r.list){
- if(!p.key.includes(normalize(term)))continue;
- let item=grouped.get(p.key);
- if(!item){item={name:p.name,events:new Map(),history:[],plans:new Set(),situations:new Set()};grouped.set(p.key,item)}
- item.status=isInactive(p)?'Inativo':states[state(p)][0];item.current=p.situation||'';
- for(const v of plans(p))item.plans.add(v);
- for(const e of p.events){
- if(date&&date!==e.date)continue;
- let k=e.date&&e.time?eventKey(e):[r.start,r.end,e.id].join('|');
- item.events.set(k,e);
+function reportSubjects(scope='all'){
+ const people=new Map();
+ for(const [index,period] of db.reports.entries()){
+  if(scope!=='all'&&+scope!==index)continue;
+  for(const p of period.list){
+   const history=historyRows(p);
+   const stamp=history.at(-1)?.stamp||day(period.end);
+   if(!people.has(p.key))people.set(p.key,{key:p.key,parts:[],history:[],stamp:''});
+   const person=people.get(p.key);
+   if(stamp>=person.stamp){person.current=p;person.stamp=stamp}
+   person.parts.push(p);person.history.push(...history);
+  }
  }
- for(const a of historyRows(p))item.history.push(a);
- if(p.situation)item.situations.add(p.situation);
- }}
+ // Antes de qualquer filtro ou exportação, excluir quem está pendente.
+ return [...people.values()].filter(({current:p})=>state(p)!==0||isInactive(p))
+ .sort((a,b)=>a.current.name.localeCompare(b.current.name,'pt-BR'));
+}
+function reportEvents(parts){
+ // Não fundir sessões de um mesmo bloco. Em períodos sobrepostos,
+ // combinar apenas ocorrências equivalentes, conservando as marcações.
+ const result=[],seen=new Map();
+ for(const part of parts){
+  const occurrences=new Map();
+  for(const e of part.events){
+   if(!e.date||!e.time){result.push({...e});continue}
+   const k=eventKey(e),n=occurrences.get(k)||0;
+   occurrences.set(k,n+1);
+   const key=k+'#'+n,prior=seen.get(key);
+   if(prior){
+    prior.qual=!!(prior.qual||e.qual);
+    if(e.note&&prior.note!==e.note)prior.note=[prior.note,e.note].filter(Boolean).join(' / ');
+   }else{
+    const copy={...e};seen.set(key,copy);result.push(copy);
+   }
+  }
+ }
+ return result.sort((a,b)=>(day(b.date)+(b.time||'')).localeCompare(day(a.date)+(a.time||'')));
+}
+function reportRows(date,term,kind,scope='all',subjects=reportSubjects(scope)){
+ date=dateBR(date);
+ // Um nome completo identifica só o assistido escolhido, mesmo que esteja pendente.
+ const search=normalize(term),exact=search&&db.reports.some(r=>r.list.some(q=>q.key===search));
  const rows=[];
- for(const item of grouped.values()){
- const history=item.history.filter(a=>!date||a.date===date).sort((a,b)=>String(a.iso||day(a.date)).localeCompare(String(b.iso||day(b.date))));
- const contact=history.filter(a=>a.contact),previous=item.history.filter(a=>a.contact).at(-1),events=[...item.events.values()];
- if(kind==='contacts'&&!contact.length||kind==='absence'&&!events.length||kind==='activity'&&!history.length||kind==='all'&&date&&!events.length&&!history.length)continue;
- const lines=history.map(a=>a.at+' · '+a.label+(a.contact?' (contato)':'')+(a.situation?' — '+a.situation:''));
- const notes=events.filter(e=>e.note).map(e=>(e.date||'Sem data')+' '+(e.time||'')+' — '+e.note);
- rows.push([item.name,[...item.plans].join(', ')||'Não informado',String(events.length),String(events.filter(e=>e.qual).length),contact.length?'Sim':'Não',contact.map(a=>a.at).join('\n')||'—',previous?.at||'Sem registro',item.status,item.current||'—',lines.join('\n')||'—',notes.join('\n')||'—']);
+ for(const item of subjects){
+  if(exact?item.key!==search:!item.key.includes(search))continue;
+  const p=item.current;
+  const events=reportEvents(item.parts);
+  const daily=date?events.filter(e=>e.date===date):events;
+  const history=[...item.history].sort((a,b)=>a.stamp.localeCompare(b.stamp));
+  const entries=date?history.filter(a=>a.date===date):history;
+  const contacts=entries.filter(a=>a.contact);
+  if(kind==='all'&&date&&!daily.length&&!entries.length)continue;
+  if(kind==='contacts'&&!contacts.length)continue;
+  if(kind==='activity'&&!entries.length)continue;
+  if(kind==='absence'&&!daily.length)continue;
+  if(kind==='qualified'&&!daily.some(e=>e.qual))continue;
+  rows.push({
+   name:p.name,status:isInactive(p)?'Inativo':states[state(p)][0],statusIndex:isInactive(p)?4:state(p),
+   plan:[...new Set(item.parts.flatMap(plans))].join(', ')||'Convênio não informado',
+   situation:p.situation||'Sem situação registrada',
+   total:events.length,onDay:daily.length,undated:events.filter(e=>!e.date).length,
+   qualified:events.filter(e=>e.qual),qualifiedDay:daily.filter(e=>e.qual).length,
+   annotated:events.filter(e=>e.qual||e.note),contacts,latest:history.filter(a=>a.contact).at(-1)?.at||'Sem registro',
+   lines:entries.map(a=>a.at+' · '+a.label+(a.contact&&a.label!=='Contato realizado'?' (contato)':'')+(a.situation?' — '+a.situation:''))
+  });
  }
- return rows.sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));
+ return rows;
+}
+function eventText(e){
+ return [e.date||'Sem data',e.time,e.proc,e.pro].filter(Boolean).join(' · ');
+}
+function reportCard(row,date){
+ const statusColor=states[row.statusIndex]?.[3]||'#ccdbec';
+ const qualified=row.qualified.length;
+ const contactLabel=date?'Contato no dia':'Contato registrado';
+ return `<section class="reportCard">
+ <div class="reportHead"><strong>${esc(row.name)}</strong><span class="badge" style="color:${statusColor}">${esc(row.status)}</span></div>
+ <div class="reportLine">${esc(row.plan)}</div>
+ <div class="counts"><b>${plural(row.total,'falta','faltas')} no total</b>
+ ${date?'<span>'+plural(row.onDay,'falta','faltas')+' no dia</span>':''}
+ ${row.undated?'<span>'+row.undated+' sem data</span>':''}
+ <span class="${qualified?'hasGuide':''}">${qualified?icon('FileCheck2'):''}${plural(qualified,'qualificada','qualificadas')}${date&&qualified?' ('+row.qualifiedDay+' no dia)':''}</span></div>
+ <div><b>${contactLabel}</b> · ${row.contacts.length?'Sim ('+esc(row.contacts.map(a=>a.at).join(' / '))+')':'Não'}${row.latest!=='Sem registro'&&row.latest!==row.contacts.at(-1)?.at?' · Último contato geral · '+esc(row.latest):''}</div>
+ <div class="noteLine"><b>Situação atual</b> · ${esc(row.situation)}</div>
+ ${row.annotated.map(e=>`<div class="guideRow ${e.qual?'signed':''}"><div><b>${e.qual?icon('FileCheck2')+'Falta qualificada':'Observação da falta'}</b>${e.qual?' · Guia assinada':''}${date&&e.date===date?' · No dia selecionado':''}</div><div>${esc(eventText(e))}</div>${e.note?'<div class="noteLine">'+esc(e.note)+'</div>':''}</div>`).join('')}
+ ${row.lines.length?'<div class="timeline">'+esc(row.lines.join('\n'))+'</div>':''}
+ </section>`;
+}
+function exportRows(rows,date,scopeLabel,kindLabel){
+ const cols=['Período','Data do filtro','Filtro','Assistido','Convênio','Status atual','Faltas totais','Faltas no dia','Sem data','Faltas qualificadas','Qualificadas no dia','Faltas sem marcação de guia','Faltas qualificadas com guia assinada','Contato no filtro','Datas de contato no filtro','Último contato geral','Situação atual','Histórico no filtro','Observações de faltas'];
+ const data=rows.map(r=>[
+  scopeLabel,date||'Todas as datas',kindLabel,r.name,r.plan,r.status,r.total,date?r.onDay:'',r.undated,r.qualified.length,date?r.qualifiedDay:'',r.total-r.qualified.length,
+  r.qualified.map(e=>'Falta qualificada · '+eventText(e)).join('\n'),
+  r.contacts.length?'Sim':'Não',r.contacts.map(a=>a.at).join('\n'),r.latest,r.situation,r.lines.join('\n'),
+  r.annotated.filter(e=>e.note).map(e=>eventText(e)+(e.qual?' · Falta qualificada':'')+' — '+e.note).join('\n')
+ ]);
+ const quote=val=>{const v=String(val);return '"'+(/^[\s]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"'};
+ return [cols,...data].map(r=>r.map(quote).join(';')).join('\r\n');
 }
 function openReport(p){
+ const periods=db.reports.map((r,i)=>[String(i),r.start+' – '+r.end]);
+ const scope=p||periods.length===1?String(db.current):'all';
  show('Relatório de acompanhamento',`<div class="reportInputs">
  <label class="fieldLabel">Data<input class="field" type="date" id="onDate" value="${p?'':day(brDate())}"></label>
  <label class="fieldLabel">Assistido<input type="search" class="field" id="who" list="names" value="${esc(p?.name)}" placeholder="Todos os assistidos" autocomplete="off"></label>
- <datalist id="names">${[...new Set(db.reports.flatMap(r=>r.list.map(a=>a.name)))].sort().map(n=>'<option value="'+esc(n)+'"></option>').join('')}</datalist>
- <label class="fieldLabel">Mostrar<select class="field" id="kind"><option value="all">Faltas e acompanhamento</option><option value="contacts">Com contato registrado</option><option value="activity">Com atualização de situação</option><option value="absence">Com falta</option></select></label>
+ <datalist id="names"></datalist>
+ <label class="fieldLabel">Mostrar<select class="field" id="kind"><option value="all">Faltas e acompanhamento</option><option value="contacts">Com contato registrado</option><option value="activity">Com acompanhamento</option><option value="absence">Com falta</option><option value="qualified">Com falta qualificada</option></select></label>
  </div>
- <div class="row hidePrint"><button type="button" class="textBtn" id="allDates">Todas as datas</button><button type="button" class="textBtn" id="today">Hoje</button><button type="button" class="textBtn" id="latest">Fim do período</button></div>
+ <div class="row hidePrint">
+ <select class="field" id="scope" aria-label="Período do relatório" ${periods.length===1?'hidden':''}>${options([['all','Todos os períodos'],...periods],scope)}</select>
+ <button type="button" class="textBtn" id="allDates">Todas as datas</button><button type="button" class="textBtn" id="today">Hoje</button><button type="button" class="textBtn" id="latest">Fim do período</button></div>
  <div id="reportPreview"></div>
  <div class="actionRow hidePrint"><button class="control" type="button" id="csv">${icon('Download')}Baixar CSV</button><button type="button" class="control primary" id="print">${icon('FileText')}Imprimir ou salvar PDF</button></div>`);
  modal.classList.add('wide');
- let rows,cols;
- function refresh(){
- const date=$('onDate').value.split('-').reverse().join('/'),term=$('who').value,kind=$('kind').value;
- rows=reportRows(date,term,kind);
- cols=['Assistido','Convênio','Faltas','Qualificadas',date?'Contato em '+date:'Houve contato','Contatos no filtro','Último contato geral','Status atual','Situação atual','Histórico no filtro','Observações de faltas'];
- const total=rows.filter(r=>r[4]==='Sim').length;
- $('reportPreview').innerHTML=`<div class="reportTitle"><strong>${esc(date||'Todas as datas')} · ${plural(rows.length,'assistido','assistidos')} · ${total} com contato</strong></div>
- <p>${date?'O filtro usa as datas de falta e de registro do acompanhamento, no horário de Brasília. Faltas sem data não entram neste recorte.':'Inclui todos os períodos e as faltas sem data.'} “Não” indica ausência de contato registrado no filtro. A situação atual inclui alterações posteriores.</p>
- <div class="reportList">${rows.map(r=>`<div class="reportCard"><div class="row"><strong>${esc(r[0])}</strong><span class="badge">${esc(r[7])}</span></div>
- <div class="reportLine">${esc(r[1])} · ${plural(+r[2],'falta','faltas')} · ${r[3]} com guia assinada</div>
- <div><b>${date?'Contato no dia':'Contato registrado'}</b> · ${r[4]}${r[4]==='Sim'?' ('+esc(r[5].replaceAll('\n',' / '))+')':''} · Último contato geral · ${esc(r[6])}</div>
- <div><b>Situação atual</b> · ${esc(r[8])}</div>
- ${r[9]!=='—'?'<div class="timeline">'+esc(r[9])+'</div>':''}
- ${r[10]!=='—'?'<div class="timeline">Observações de faltas\n'+esc(r[10])+'</div>':''}</div>`).join('')||'<div class="empty">Nenhum registro neste filtro. Escolha outra data ou consulte todas as datas.</div>'}</div>`;
- $('csv').disabled=$('print').disabled=!rows.length;
+ let rows,date,scopeLabel,kindLabel,subjects;
+ function changePeriod(){
+  subjects=reportSubjects($('scope').value);
+  $('names').innerHTML=subjects.map(item=>'<option value="'+esc(item.current.name)+'"></option>').join('');
+  refresh();
  }
- $('allDates').onclick=()=>{$('onDate').value='';refresh()};$('today').onclick=()=>{$('onDate').value=day(brDate());refresh()};$('latest').onclick=()=>{$('onDate').value=day(report().end);refresh()};
- for(const id of ['onDate','who','kind'])$(id).oninput=refresh;
- $('csv').onclick=()=>{
- const quote=v=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"';
- const csv=[cols,...rows].map(r=>r.map(quote).join(';')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Acompanhamento-'+($('onDate').value||'todos')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ function refresh(){
+  if(!$('onDate').validity.valid){
+   rows=[];$('reportPreview').innerHTML='<p>Complete a data ou selecione “Todas as datas”.</p>';
+   $('csv').disabled=$('print').disabled=true;return;
+  }
+  date=dateBR($('onDate').value);
+  const term=$('who').value,kind=$('kind').value;
+  scopeLabel=$('scope').selectedOptions[0].textContent;
+  kindLabel=$('kind').selectedOptions[0].textContent;
+  rows=reportRows(date,term,kind,$('scope').value,subjects);
+  const exact=normalize(term);
+  const count=rows.filter(r=>r.contacts.length).length;
+  const sum=fn=>rows.reduce((v,r)=>v+fn(r),0);
+  const total=sum(r=>r.total),signed=sum(r=>r.qualified.length);
+  const waiting=exact&&db.reports.some((r,i)=>($('scope').value==='all'||+$('scope').value===i)&&r.list.some(q=>q.key===exact&&!state(q)&&!isInactive(q)));
+  $('reportPreview').innerHTML=`<div class="reportTitle"><strong>${esc(date||'Todas as datas')}</strong><span>${esc(scopeLabel)}</span></div>
+  <div class="reportSummary"><span>${plural(rows.length,'assistido','assistidos')}</span><span>${count} com contato${date?' no dia':''}</span><span>${plural(total,'falta','faltas')} no total${date?' · '+sum(r=>r.onDay)+' no dia':''}</span><span>${plural(signed,'qualificada','qualificadas')}${date?' · '+sum(r=>r.qualifiedDay)+' no dia':''}</span></div>
+  <p>Os pendentes ficam fora do relatório. ${date?'O total inclui as faltas do período inteiro. As faltas sem data não entram na contagem do dia.':'Cada sessão conta uma vez, inclusive as qualificadas e as sem data.'}</p>
+  <div class="reportList">${rows.map(r=>reportCard(r,date)).join('')||'<div class="empty">'+(waiting&&!subjects.some(s=>s.key===exact)?'Este assistido está pendente. O histórico continua disponível no bloco dele.':'Nenhum registro neste filtro. Selecione outra data ou consulte todas as datas.')+'</div>'}</div>`;
+  $('csv').disabled=$('print').disabled=!rows.length;
+ }
+ $('scope').onchange=changePeriod;
+ $('allDates').onclick=()=>{$('onDate').value='';refresh()};
+ $('today').onclick=()=>{$('onDate').value=day(brDate());refresh()};
+ $('latest').onclick=()=>{
+  $('onDate').value=$('scope').value==='all'?db.reports.map(r=>day(r.end)).sort().at(-1):day(db.reports[+$('scope').value].end);refresh()
  };
- $('print').onclick=()=>{
- const out=document.createElement('section');out.id='printArea';out.innerHTML='<h2>Espaço Lavorato • Relatório de acompanhamento</h2><p>'+esc($('kind').selectedOptions[0].textContent)+'</p>'+$('reportPreview').innerHTML;
- document.body.append(out);try{window.print()}finally{out.remove()}
- };refresh();
+ for(const id of ['onDate','who','kind'])$(id).oninput=refresh;
+ $('dialogForm').onsubmit=ev=>{ev.preventDefault();refresh()};
+ $('csv').onclick=()=>{
+  const csv=exportRows(rows,date,scopeLabel,kindLabel);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='Acompanhamento-'+($('onDate').value||'todos')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+ $('print').onclick=()=>{prepareReportPrint();try{window.print()}finally{$('printArea')?.remove()}};
+ changePeriod();
 }
+function prepareReportPrint(){
+ if(!modal.open||!modal.classList.contains('wide')||!$('reportPreview')||$('print').disabled)return;
+ $('printArea')?.remove();
+ const out=document.createElement('section');out.id='printArea';
+ out.innerHTML='<h2>Espaço Lavorato • Relatório de acompanhamento</h2><p>'+esc($('kind').selectedOptions[0].textContent)+'</p>'+$('reportPreview').innerHTML;
+ document.body.append(out);
+}
+addEventListener('beforeprint',prepareReportPrint);
+addEventListener('afterprint',()=>$('printArea')?.remove());
+modal.addEventListener('close',()=>$('printArea')?.remove());
 
-function eventKey(e){return JSON.stringify([e.date,e.time||'',normalize(e.pro),normalize(e.proc),normalize(e.plan)])}
+
+function eventKey(e){return JSON.stringify([dateBR(e.date),timeHHMM(e.time),normalize(e.pro),normalize(e.proc),normalize(e.plan)])}
+function originalKey(e){
+ if(!e.sourceKey)return '';
+ try{
+  const [date,time,pro,proc,plan]=JSON.parse(e.sourceKey);
+  return eventKey({date,time,pro,proc,plan});
+ }catch{return ''}
+}
 function mergeReport(r,next){
  const merged=structuredClone(r),byKey=new Map(merged.list.map(p=>[p.key,p]));
  let added=0,addedPeople=0,reopened=0,uncertain=0;
  for(const fresh of next.list){
  const old=byKey.get(fresh.key);
  if(!old){merged.list.push({...fresh,id:merged.list.length});added+=fresh.events.length;addedPeople++;continue}
- const existing=new Set(old.events.map(e=>e.sourceKey||eventKey(e)));
+ // Uma sessão salva só corresponde a uma linha da nova planilha.
+ const existing=old.events.map(e=>[eventKey(e),originalKey(e)]);
+ const overlap=day(next.start)<=day(r.end)&&day(next.end)>=day(r.start);
  const startCount=old.events.length,missing=old.events.filter(e=>!e.date),prevDates=new Set(old.events.map(e=>e.date).filter(Boolean));
  let extra=0;
  for(const e of fresh.events){
- if(!e.date){
- if(missing.length||old.events.some(a=>a.wasIncomplete))continue;
- if(day(next.start)<=day(r.end)&&day(next.end)>=day(r.start)&&old.events.length>=fresh.events.length)continue;
- }else if(existing.has(eventKey(e))||old.events.some(a=>eventKey(a)===eventKey(e)))continue;
+ if(e.date||overlap){
+ const k=eventKey(e),match=existing.findIndex(pair=>pair?.includes(k));
+ if(match>=0){existing[match]=null;continue}
+ }
+ if(!e.date&&overlap&&old.events.length>=fresh.events.length){uncertain++;continue}
  if(e.date&&missing.length&&day(e.date)>=day(r.start)&&day(e.date)<=day(r.end)){uncertain++;continue}
  old.events.push({...e,id:old.events.length});added++;
  if(e.date&&!prevDates.has(e.date)){prevDates.add(e.date);extra++}
  }
  const distinct=new Set(old.events.filter(e=>e.date).map(e=>e.date)).size;
- old.days=Math.min(old.events.length,Math.max(distinct,old.days+extra,fresh.days));
+ old.days=overlap?Math.min(old.events.length,distinct+old.events.filter(e=>!e.date).length,Math.max(distinct,old.days+extra,fresh.days)):old.days+fresh.days;
  if(old.events.length>startCount&&state(old)===3&&!isInactive(old)){
  old.state=0;record(old,'Reaberto por nova falta');reopened++;
  }
@@ -792,11 +970,16 @@ function previewImport(next){
  const candidates=db.reports.filter(r=>day(next.start)<=day(r.end)&&day(next.end)>=day(r.start));
  if(candidates.length>1)throw Error('A planilha cruza mais de um período já cadastrado. Importe um período por vez.');
  const current=candidates[0]||report(),idx=db.reports.indexOf(current);
+ const crosses=db.reports.some(other=>other!==current&&day(other.start)<=([day(current.end),day(next.end)].sort()[1])&&day(other.end)>=([day(current.start),day(next.start)].sort()[0]));
  const {merged,added,addedPeople,reopened,uncertain}=mergeReport(current,next);
  const total=next.list.reduce((n,p)=>n+p.events.length,0),missing=next.list.flatMap(p=>p.events).filter(e=>!e.date).length;
  const same=next.start===current.start&&next.end===current.end;
  const summary=`<p><strong>${esc(next.start)} – ${esc(next.end)}</strong><br>${plural(next.list.length,'assistido','assistidos')} · ${plural(total,'falta','faltas')} · ${missing} sem data</p>`;
- const warnings=uncertain?`<p class="red">${uncertain} sessões podem coincidir com registros sem data. Elas não serão adicionadas. Complete as datas pendentes e reimporte o arquivo.</p>`:'';
+ const warnings=uncertain?`<p class="red">Possíveis repetições por falta de data (${uncertain}). Esses registros ficam fora da importação. Confira as datas e reimporte o arquivo.</p>`:'';
+ if(crosses&&!candidates.length){
+ show('Importar em período separado',summary+'<p>Há outro período entre as datas. Para manter os totais separados, o app abrirá um novo período.</p>','Importar',()=>{db.reports.push(next);switchReport(db.reports.length-1);toast('Planilha importada.')});
+ return;
+ }
  if(!added&&candidates.length){
  show(same?'Período já cadastrado':'Nenhuma falta nova',summary+warnings+'<p>Os registros e as anotações existentes serão mantidos.</p>','Abrir período existente',()=>switchReport(idx));return
  }
