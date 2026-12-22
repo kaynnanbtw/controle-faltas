@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-W1T55ViUQ8Wig5nXQ+SLAFU06sucicfqkhYCQkw8LkQ='; connect-src https://snknxxzkfsuiexmtqmwg.supabase.co; object-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-QjBB6m3tMJBXZUPv91oQGEuUlIhBAPzeEi2wrDy1p0Q='; connect-src https://snknxxzkfsuiexmtqmwg.supabase.co; object-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Controle de faltas • Espaço Lavorato</title>
 <style>:root{--bg:#090f1c;--nav:#0e1626;--surface:#111b2e;--line:#27364e;--sub:#9cacc5;--text:#f2f6ff;--blue:#67a3ff;--green:#4bd898;color-scheme:dark;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);scroll-padding-top:18px}
 *{box-sizing:border-box}
@@ -201,6 +201,49 @@ h1{font-size:25px}.headline{gap:15px;margin:21px 0 15px}.tools{width:100%}.headl
 @media(max-width:720px){#metrics{grid-template-columns:1fr;gap:6px}.stat{padding:8px 12px}.statName{font-size:14px}.range{font-size:12px;margin:0}.stat strong{font-size:23px}}
 
 
+#importBar,#importBar>div,.importHeading{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#importBar{justify-content:space-between;gap:10px 18px;padding:11px 14px;margin:-6px 0 16px;background:#0f192b;border-radius:11px;border:1px solid #263653;font-size:13px;color:#aebed5}
+#importBar>div:first-child{flex-wrap:nowrap}
+#importBar strong{display:inline-block;color:#e3edff;font-weight:600;margin-left:3px}
+#importBar>div>svg,.importHeading svg{color:#80b1ff}
+.quick{border:1px solid #2d486e;border-radius:8px;background:#122342;color:#9dc5ff;font-size:12.5px;min-height:33px;padding:5px 9px;gap:7px}
+.quick b{background:#24519b60;padding:2px 6px;border-radius:5px}
+.quick svg{width:15px;height:15px}
+.quick.resolved,.patient.resolved .batchBadge{color:#74e1b3;background:#0c2b29;border-color:#215944}
+.quick.resolved b{background:#14483b}
+.quick[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.quick:disabled{opacity:.72}
+.batchBadge{display:inline-flex;align-items:center;gap:5px;color:#a9cdff;background:#153261;border:1px solid #295188;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:600}
+.event .batchBadge{margin:0 7px 5px 0}
+.sourceRange{display:inline-block;color:#b8c9df;font-size:12px;margin-bottom:5px}
+.periodList{display:grid;gap:8px;max-height:46dvh;overflow-y:auto;padding:3px}
+.periodList .option{background:#111e33;border-color:#2d3f5a;gap:12px;min-width:0}
+.periodList .option[aria-pressed=true]{border-color:#477ac7;background:#142747}
+.periodList .option[aria-pressed=true] svg{color:#91beff}
+.periodList small{display:block;font-size:12px;font-weight:400;color:#afc3e0;margin-top:3px}
+.dialogBody .addPeriod{justify-content:center}
+.importHeading{font-size:15px}
+.importWarning{border-radius:9px;border:1px solid #70572a;background:#342a19;padding:10px 12px;color:#ffd37d;font-size:13px}
+.importWarning summary{cursor:pointer;font-weight:600}
+.importWarning p,.importWarning ul{margin:9px 0 0;color:#f1dfbd}
+.importWarning ul{max-height:155px;overflow:auto;padding-left:18px}
+.importStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.importStats>div{display:grid;grid-template-columns:20px 1fr;align-items:center;column-gap:7px;padding:11px 13px;color:#b3c6e1;background:#0a1528;border:1px solid #273b59;border-radius:10px;font-size:12px}
+.importStats svg{color:#89b6ff}
+.importStats b{font-size:21px;color:#edf4ff}
+.importStats span{grid-column:1/-1}
+.importStats>div:last-child{background:#0c292a;border-color:#1a4c44}
+.importStats>div:last-child svg,.importStats>div:last-child b{color:#61dfaa}
+@media(max-width:720px){
+ #importBar{font-size:12px;padding:10px;margin:0 0 12px}
+ #importBar strong{display:block;margin:0}
+ .quickGroups{flex:1 1 100%}
+ .quick{flex:1 0 auto;max-width:100%;font-size:12px}
+ .dialogBody .option{padding:10px}
+ .periodList .option{font-size:12px;gap:8px}
+ .importStats>div{padding:9px}
+ .dialogBody .actionRow{flex-wrap:wrap}
+}
 #tabs [data-index="3"].on{color:#54db9e;border-color:#3aca87}
 #tabs [data-index="3"].on .badge{background:#134337;color:#75e6b6}
 .resolved{background:linear-gradient(100deg,#102e2e,#112529);border-color:#22634a}
@@ -276,6 +319,7 @@ dialog.wide{width:min(960px,96%)}
 <div class="headline"><div><h1>Controle de faltas</h1><div id="summary"></div></div>
 <div class="tools"><button class="control" data-act="report"><span data-icon="FileText"></span>Relatórios</button><button class="control" id="period" data-act="period"></button>
 <button class="control primary" data-act="import"><span data-icon="FileUp"></span>Importar planilha</button></div></div>
+<section id="importBar" aria-label="Acompanhamento por período" hidden></section>
 <div id="metrics"></div>
 <nav id="tabs" aria-label="Acompanhamento"></nav>
 <div class="filters">
@@ -351,16 +395,20 @@ const states=[['Pendente','ListTodo','#2355bb','#82b2ff'],['Contato realizado','
 const tabs=[['Pendentes','ListTodo'],['Contatados','MessageCircle'],['Aguardando retorno','Clock3'],['Resolvidos','CircleCheck'],['Pacientes ativos','Users'],['Inativos','UserRoundMinus']];
 const seed=online?null:parseReport(JSON.parse($('seed').textContent)),key='espaco.lavorato.faltas.v1',initial={version:1,limits:[...defaults],reports:[seed],current:0,inactive:{}};
 let db=initial,loaded='',storageIssue=false,view=0,pg=1,expanded=null,perPage=25,toastTimer,undoFn,locked=false;
+let periodIndex=-1,recentFilter='';
 function valid(x){
  if(x?.version===1&&Array.isArray(x.limits)&&x.limits.length===3)x.limits=[...defaults];
  if(x?.version!==1||!Array.isArray(x.limits)||x.limits.length!==defaults.length||!x.limits.every((a,i)=>Number.isInteger(a)&&a>=2&&(!i||a<x.limits[i-1]))||!x.inactive||!Array.isArray(x.reports)||!Number.isInteger(x.current)||!x.reports[x.current])throw Error('Cópia de segurança inválida.');
  for(const r of x.reports){
  if(!r||![r.start,r.end].every(s=>/^\d\d\/\d\d\/\d{4}$/.test(s))||!Array.isArray(r.list)||!r.list.length)throw Error('Período inválido.');
  r.list.forEach((p,i)=>{if(!p||typeof p.name!=='string'||p.key!==normalize(p.name)||p.id!==i||!Array.isArray(p.events)||!p.events.length||p.events.some((e,j)=>!e||e.id!==j||[e.date,e.time,e.pro,e.proc,e.reason,e.plan,e.note].some(v=>v!=null&&typeof v!=='string'))||!Number.isInteger(p.days)||![0,1,2,3].includes(p.state??0))throw Error('Dados de paciente inválidos.')});
+  if(r.periods&&(!Array.isArray(r.periods)||!r.periods.length||r.periods.some(t=>!day(t?.start)||!day(t.end)||day(t.start)>day(t.end))))throw Error('Intervalos inválidos.');
+  if(r.recent&&(!Number.isInteger(r.recent.batch)||r.recent.batch<1||!Number.isInteger(r.recent.period)||!periodsOf(r)[r.recent.period]))throw Error('Importação inválida.');
   for(const p of r.list){
    if(p.logs!=null&&(!Array.isArray(p.logs)||p.logs.some(a=>!a||typeof a.at!=='string'||typeof a.label!=='string')))throw Error('Histórico de acompanhamento inválido.');
    let corrected=false;
    for(const e of p.events){
+    if(e.period!=null&&(!Number.isInteger(e.period)||!periodsOf(r)[e.period]))throw Error('Período da falta inválido.');
     const normalized=dateBR(e.date);
     if(normalized&&normalized!==e.date){e.date=normalized;corrected=true}
     if(e.time)e.time=timeHHMM(e.time);
@@ -397,6 +445,7 @@ function toast(message,undo=null,ms=4400){
 }
 function options(items,selected){return items.map(([k,v])=>'<option value="'+esc(k)+'" '+(String(k)===String(selected)?'selected':'')+'>'+esc(v)+'</option>').join('')}
 function setFilters(){
+ recentFilter='';
  $('search').value='';$('order').value='count';
  fillPlans();
  $('priority').innerHTML=options([['','Prioridade'],...levels.map((a,i)=>[i,a[0]])],'');
@@ -410,9 +459,10 @@ function range(i){
  return !i?min+' ou mais faltas':min===max?plural(min,'falta','faltas'):min+' a '+max+' faltas';
 }
 function render(){
- const all=patients(),r=report();
- $('period').innerHTML=icon('CalendarDays')+esc(r.start)+' – '+esc(r.end)+icon('ChevronDown');
- $('summary').innerHTML=plural(all.length,'paciente','pacientes')+'<span class="sep"></span>'+plural(all.reduce((a,p)=>a+score(p),0),'falta registrada','faltas registradas');
+ const r=report();
+ if(!periodsOf(r)[periodIndex])periodIndex=-1;
+ const all=periodPatients();
+ renderPeriods(r,all);
  const oldScroll=$('tabs').scrollLeft;
  $('tabs').innerHTML=tabs.map(([name,ic],i)=>`<button class="tab ${i===view?'on':''}" data-act="tab" data-index="${i}" aria-pressed="${i===view}">${icon(ic)}${name}<span class="badge">${all.filter(p=>belongs(p,i)).length}</span></button>`).join('');
  $('tabs').scrollLeft=oldScroll;
@@ -421,15 +471,15 @@ function render(){
 function renderList(){
  const term=normalize($('search').value),plan=$('plan').value,lv=$('priority').value,order=$('order').value;
  for(let f of ['plan','priority','order'])$(f+'Label').textContent=$(f).selectedOptions[0].textContent;
- const base=patients().filter(p=>belongs(p,view)&&(!term||p.key.includes(term))&&(!plan||(plan==='?'?!plans(p).length:plans(p).includes(plan))));
+ const base=periodPatients().filter(p=>belongs(p,view)&&(!recentFilter||inRecentGroup(p,recentFilter))&&(!term||p.key.includes(term))&&(!plan||(plan==='?'?!plans(p).length:plans(p).includes(plan))));
  $('metrics').innerHTML=levels.map(([name,ic,cl],i)=>`<button class="stat ${cl} ${lv===String(i)?'active':''}" data-act="metric" data-index="${i}" aria-pressed="${lv===String(i)}" title="Filtrar por prioridade ${name.toLowerCase()} nesta aba"><span class="statIcon">${icon(ic)}</span><span><span class="statName">${name}</span><span class="range">${range(i)}</span></span><strong>${base.filter(p=>priority(p)===i).length}</strong></button>`).join('');
  const arr=base.filter(p=>!lv||priority(p)===+lv);
  arr.sort((a,b)=>(order==='count'?score(b)-score(a):order==='days'?b.days-a.days:order==='low'?score(a)-score(b):0)||a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'}));
  const total=arr.length,last=Math.ceil(total/perPage);
  pg=Math.min(pg,last||1);
  let start=(pg-1)*perPage;
- $('filterInfo').innerHTML=term||plan||lv?plural(total,'paciente encontrado','pacientes encontrados')+'<button class="textBtn" data-act="clear">'+icon('X')+'Limpar filtros</button>':'';
- $('list').innerHTML=arr.slice(start,start+perPage).map(card).join('')||`<div class="empty">${icon(tabs[view][1])}<h3>${term||plan||lv?'Nenhum paciente encontrado':'Nenhum paciente nesta aba'}</h3>${term||plan||lv?'Tente ajustar os filtros.':(['Não há contatos pendentes.','Os pacientes marcados com “Contato realizado” aparecerão aqui.','Marque “Aguardando retorno” após falar com a família.','Os casos resolvidos aparecerão aqui.','Não há pacientes ativos neste relatório.','Os pacientes inativados aparecerão aqui.'][view])}</div>`;
+ $('filterInfo').innerHTML=term||plan||lv||recentFilter?plural(total,'paciente encontrado','pacientes encontrados')+'<button class="textBtn" data-act="clear">'+icon('X')+'Limpar filtros</button>':'';
+ $('list').innerHTML=arr.slice(start,start+perPage).map(card).join('')||`<div class="empty">${icon(tabs[view][1])}<h3>${term||plan||lv||recentFilter?'Nenhum paciente encontrado':'Nenhum paciente nesta aba'}</h3>${term||plan||lv||recentFilter?'Tente ajustar os filtros.':(['Não há contatos pendentes.','Os pacientes marcados com “Contato realizado” aparecerão aqui.','Marque “Aguardando retorno” após falar com a família.','Os casos resolvidos aparecerão aqui.','Não há pacientes ativos neste relatório.','Os pacientes inativados aparecerão aqui.'][view])}</div>`;
  let pages=[];
  for(let i=1;i<=last;i++){if(i===1||i===last||Math.abs(i-pg)<2)pages.push(`<button class="pageNum ${pg===i?'on':''}" data-act="page" data-index="${i}">${i}</button>`);else if(pages.at(-1)!=='…')pages.push('…')}
  $('pages').innerHTML=total?`<span>${start+1}–${Math.min(start+perPage,total)} de ${plural(total,'paciente','pacientes')}</span>${last>1?`<div class="row"><button class="pageNum" aria-label="Anterior" data-act="page" data-index="${pg-1}" ${pg===1?'disabled':''}>${icon('ChevronLeft')}</button>${pages.join('')}<button class="pageNum" aria-label="Próxima" data-act="page" data-index="${pg+1}" ${pg===last?'disabled':''}>${icon('ChevronRight')}</button></div>`:''}`:'';
@@ -441,7 +491,7 @@ function card(p){
  <div class="count"><strong>${score(p)}</strong>${score(p)===1?'falta':'faltas'}</div>
  <div class="identity"><div class="topline"><h2 class="name">${esc(p.name)}</h2><button class="copy" data-act="copy" data-tip="Copiar nome" aria-label="Copiar nome">${icon('Copy')}</button>
  ${ps.map(v=>'<span class="chip">'+esc(v)+'</span>').join('')||'<span class="chip missing">Convênio não informado</span>'}</div>
- <div class="secondline"><span class="pill">${icon(ic)}${title}</span><span class="days">${icon('CalendarX2')}${plural(p.days,'dia','dias')} com falta</span>
+ <div class="secondline"><span class="pill">${icon(ic)}${title}</span><span class="days">${icon('CalendarX2')}${plural(p.days,'dia','dias')} com falta</span>${additionBadge(p)}
  ${q?'<span class="days" style="color:var(--blue)">'+icon('FileCheck2')+plural(q,' qualificada',' qualificadas')+'</span>':''}
  ${p.situation?'<span class="days" data-tip="'+esc(p.situation)+'">'+icon('MessageSquareText')+'Situação</span>':''}</div></div>
  <div class="actions"><button class="expand" aria-expanded="${open}" data-act="expand">${open?'Fechar faltas':'Ver faltas'}${icon(open?'ChevronUp':'ChevronDown')}</button>
@@ -467,7 +517,7 @@ function eventBlock(e,multi){
  let reason=(e.reason||'Motivo não informado')+(e.just?' • Justificada: '+e.just:''),missing=!e.date||!e.pro||!e.proc||!e.plan;
  return `<div class="event ${missing?'incomplete':''} ${!e.date?'noDate':''} ${e.qual?'qualified':''}" data-eid="${e.id}">
  <div class="infoRow"><div class="stamp"><span class="dt">${icon('Clock3')}${esc(e.time||'—')}</span><span class="dt">${icon('CalendarDays')}${esc(e.date||'Sem data')}</span></div>
- <div class="identity"><div class="procedure">${esc(e.proc||'Procedimento não informado')}</div>
+ <div class="identity">${eventOrigin(e)}<div class="procedure">${esc(e.proc||'Procedimento não informado')}</div>
  <div class="pro">${icon('UserRound')}${esc(e.pro||'Profissional não informado')}${multi&&e.plan?' • '+esc(e.plan):''}</div></div>
  <div class="row"><button class="info" data-act="reason" data-tip="${esc(reason)}" aria-label="Motivo da falta">${icon('Info')}</button>
  <button class="noteBtn ${e.note?'noted':''}" data-act="note" aria-expanded="${!!e.note}">${icon('MessageSquareText')}Obs.</button>
@@ -554,7 +604,7 @@ function editEvent(p,e){
  <div class="pair">${field('date','Data',day(x.date||''),'type="date" min="'+day(r.start)+'" max="'+day(r.end)+'" '+(add?'required':''))}${field('time','Horário',x.time,'type="time" '+(add?'required':''))}</div>
  ${field('plan','Convênio',x.plan||(add&&plans(p).length===1?plans(p)[0]:''))}
  ${field('pro','Profissional',x.pro)}${field('proc','Procedimento',x.proc)}${field('reason','Motivo da falta',x.reason)}
- ${field('days','Total de dias com falta no período',p.days,'type="number" min="1" max="'+(score(p)+Number(add))+'" required')}
+ ${field('days','Total acumulado de dias com falta',p.days,'type="number" min="1" max="'+(score(p)+Number(add))+'" required')}
  <p>Ajuste o total de dias se houver datas ausentes no relatório.</p><span id="feedback" class="red"></span>`,'Salvar falta',()=>{
  const patch={};
  for(const k of ['date','time','plan','pro','proc','reason'])patch[k]=$('edit'+k).value.trim();
@@ -581,6 +631,7 @@ function download(){
 }
 function help(){
  show('Como funciona',`<p><strong>Prioridade</strong><br>O app conta cada sessão perdida e mostra separadamente os dias com falta. Os cartões de prioridade filtram a aba atual. Altere as faixas no ícone de ajustes.</p>
+ <p><strong>Importar outro período</strong><br>As faltas entram no bloco do mesmo nome completo. O status, a situação, os contatos, as observações e as guias ficam salvos. Use os atalhos da última importação para ver novos pendentes e resolvidos que voltaram a faltar. Selecione um período para filtrar a lista mantendo os totais acumulados.</p>
  <p><strong>Acompanhamento</strong><br>Use os botões coloridos para mover o paciente ou abra o bloco para registrar a situação. O balão prepara uma mensagem para copiar. Registre o contato depois do envio.</p>
  ${states.map(([label,ic,color,ring])=>`<div class="row"><span class="statusBtn" style="--fill:${color};display:grid;place-items:center">${icon(ic)}</span>${label}</div>`).join('')}
  <p><strong>Pacientes ativos</strong><br>Inclui quem aparece no relatório do período e não foi inativado no aplicativo. A identificação entre relatórios usa o nome completo. O relatório de faltas não é o cadastro completo da clínica.</p>
@@ -588,7 +639,7 @@ function help(){
  <p><strong>Dados na nuvem</strong><br>Confira o indicador de salvamento antes de sair. Clique nele para buscar alterações de outro dispositivo. Use o ícone de banco de dados para exportar ou restaurar uma cópia.</p>`)
 }
 function switchReport(i){
- db.current=i;view=0;pg=1;expanded=null;setFilters();save();render();modal.close();scrollTo(0,0);
+ db.current=i;periodIndex=-1;view=0;pg=1;expanded=null;setFilters();save();render();modal.close();scrollTo(0,0);
 }
 function resetList(){pg=1;expanded=null;renderList()}
 function context(el){const node=el.closest('article'),event=el.closest('.event'),p=node?patients()[+node.dataset.id]:null;return {p,e:event?p.events[+event.dataset.eid]:null,node,event}}
@@ -613,11 +664,11 @@ document.addEventListener('click',async ev=>{
  break}
  case 'copy':if(await copyText(p.name))toast('Nome copiado.');break;
  case 'message':message(p);break;
- case 'tab':view=i;$('priority').value='';$('plan').value='';$('search').value='';pg=1;expanded=null;render();{
+ case 'tab':recentFilter='';view=i;$('priority').value='';$('plan').value='';$('search').value='';pg=1;expanded=null;render();{
  const tab=$('tabs').querySelector('.on');$('tabs').scrollLeft=tab.offsetLeft-$('tabs').offsetLeft-15;
  }break;
  case 'metric':$('priority').value=$('priority').value===String(i)?'':String(i);resetList();break;
- case 'clear':setFilters();resetList();break;
+ case 'clear':setFilters();pg=1;expanded=null;render();break;
  case 'page':pg=i;expanded=null;renderList();$('tabs').scrollIntoView();break;
  case 'report':openReport(p);break;
  case 'status':changeStatus(p,i);break;
@@ -636,8 +687,9 @@ document.addEventListener('click',async ev=>{
  case 'download':download();break;
  case 'restore':$('json').click();break;
  case 'settings':settings();break;
- case 'period':show('Períodos de acompanhamento',db.reports.map((r,j)=>`<button type="button" data-act="switch" data-index="${j}" class="control option">${icon('CalendarDays')}<span>${esc(r.start)} – ${esc(r.end)}<br>${plural(r.list.length,'paciente','pacientes')}</span>${db.current===j?icon('Check'):''}</button>`).join('')+'<button type="button" class="textBtn" data-act="import">'+icon('FileUp')+'Importar outro período</button>');break;
- case 'switch':switchReport(i);break;
+ case 'period':periodMenu();break;
+ case 'slice':choosePeriod(i,el.dataset.report===undefined?db.current:+el.dataset.report);break;
+ case 'recent':chooseRecent(el.dataset.group);break;
  case 'import':$('xlsx').click();break;
  case 'help':help();break;
  case 'top':scrollTo({top:0,behavior:'smooth'});break;
@@ -732,8 +784,9 @@ $('xlsx').onchange=async ev=>{
  const file=ev.target.files[0];if(!file)return;ev.target.value='';
  show('Conferindo a planilha','<p>Verificando pacientes e subtotais…</p>');
  try{
+ const form=$('dialogForm');
  const next=await readXlsx(file);
- if(!modal.open)return;
+ if(!modal.open||form!==$('dialogForm'))return;
  previewImport(next);
  }catch(err){warn(err.message||'Confira o formato da planilha.')}
 };
@@ -742,7 +795,7 @@ $('json').onchange=async ev=>{
  try{
  if(file.size>25000000)throw Error();
  const copy=valid(JSON.parse(await file.text()));
- show('Restaurar dados?',`<p>A cópia contém ${plural(copy.reports.length,'período','períodos')}. Ela substituirá as anotações, períodos e configurações atuais na nuvem.</p><button type="button" class="textBtn" data-act="download">Baixar dados atuais antes de restaurar</button>`,'Restaurar dados',()=>{db=copy;switchReport(db.current);toast('Cópia restaurada.')},true);
+ show('Restaurar dados?',`<p>A cópia contém ${plural(copy.reports.reduce((n,r)=>n+periodsOf(r).length,0),'período','períodos')}. Ela substituirá as anotações, períodos e configurações atuais na nuvem.</p><button type="button" class="textBtn" data-act="download">Baixar dados atuais antes de restaurar</button>`,'Restaurar dados',()=>{db=copy;switchReport(db.current);toast('Cópia restaurada.')},true);
  }catch{warn('Selecione uma cópia .json exportada por este aplicativo.')}
 };
 
@@ -758,11 +811,24 @@ function historyRows(patient){
   return {...a,date,stamp,at:date&&clock?date+', '+clock:a.at,contact:a.contact??/^(Contato realizado|Aguardando retorno|Novo contato)/i.test(a.label)};
  }).sort((a,b)=>a.stamp.localeCompare(b.stamp));
 }
+function reportPeriods(){
+ return db.reports.flatMap((r,i)=>periodsOf(r).map((range,j)=>({
+  value:periodsOf(r).length===1?String(i):i+':'+j,label:periodText(range),end:day(range.end)
+ }))).sort((a,b)=>b.end.localeCompare(a.end));
+}
+function scopedPart(p,r,i,scope){
+ if(scope==='all'||String(scope)===String(i))return p;
+ const [index,j]=String(scope).split(':').map(Number);
+ if(index!==i||!Number.isInteger(j))return null;
+ const events=p.events.filter(e=>inPeriod(e,r,j));
+ return events.length?{...p,events}:null;
+}
 function reportSubjects(scope='all'){
  const people=new Map();
  for(const [index,period] of db.reports.entries()){
-  if(scope!=='all'&&+scope!==index)continue;
-  for(const p of period.list){
+  for(const source of period.list){
+   const p=scopedPart(source,period,index,scope);
+   if(!p)continue;
    const history=historyRows(p);
    const stamp=history.at(-1)?.stamp||day(period.end);
    if(!people.has(p.key))people.set(p.key,{key:p.key,parts:[],history:[],stamp:''});
@@ -858,8 +924,8 @@ function exportRows(rows,date,scopeLabel,kindLabel){
  return [cols,...data].map(r=>r.map(quote).join(';')).join('\r\n');
 }
 function openReport(p){
- const periods=db.reports.map((r,i)=>[String(i),r.start+' – '+r.end]);
- const scope=p||periods.length===1?String(db.current):'all';
+ const choices=reportPeriods(),periods=choices.map(({value,label})=>[value,label]);
+ const scope=periodIndex>=0?db.current+':'+periodIndex:periods.length===1?String(db.current):'all';
  show('Relatório de acompanhamento',`<div class="reportInputs">
  <label class="fieldLabel">Data<input class="field" type="date" id="onDate" value="${p?'':day(brDate())}"></label>
  <label class="fieldLabel">Assistido<input type="search" class="field" id="who" list="names" value="${esc(p?.name)}" placeholder="Todos os assistidos" autocomplete="off"></label>
@@ -892,10 +958,10 @@ function openReport(p){
   const count=rows.filter(r=>r.contacts.length).length;
   const sum=fn=>rows.reduce((v,r)=>v+fn(r),0);
   const total=sum(r=>r.total),signed=sum(r=>r.qualified.length);
-  const waiting=exact&&db.reports.some((r,i)=>($('scope').value==='all'||+$('scope').value===i)&&r.list.some(q=>q.key===exact&&!state(q)&&!isInactive(q)));
+  const waiting=exact&&db.reports.some((r,i)=>r.list.some(q=>q.key===exact&&!state(q)&&!isInactive(q)&&scopedPart(q,r,i,$('scope').value)));
   $('reportPreview').innerHTML=`<div class="reportTitle"><strong>${esc(date||'Todas as datas')}</strong><span>${esc(scopeLabel)}</span></div>
   <div class="reportSummary"><span>${plural(rows.length,'assistido','assistidos')}</span><span>${count} com contato${date?' no dia':''}</span><span>${plural(total,'falta','faltas')} no total${date?' · '+sum(r=>r.onDay)+' no dia':''}</span><span>${plural(signed,'qualificada','qualificadas')}${date?' · '+sum(r=>r.qualifiedDay)+' no dia':''}</span></div>
-  <p>Os pendentes ficam fora do relatório. ${date?'O total inclui as faltas do período inteiro. As faltas sem data não entram na contagem do dia.':'Cada sessão conta uma vez, inclusive as qualificadas e as sem data.'}</p>
+  <p>Os pendentes ficam fora do relatório. ${periods.length>1?'O período seleciona as faltas. O histórico de contatos acompanha o assistido. ':''}${date?'O total inclui as faltas do período inteiro. As faltas sem data não entram na contagem do dia.':'Cada sessão conta uma vez, inclusive as qualificadas e as sem data.'}</p>
   <div class="reportList">${rows.map(r=>reportCard(r,date)).join('')||'<div class="empty">'+(waiting&&!subjects.some(s=>s.key===exact)?'Este assistido está pendente. O histórico continua disponível no bloco dele.':'Nenhum registro neste filtro. Selecione outra data ou consulte todas as datas.')+'</div>'}</div>`;
   $('csv').disabled=$('print').disabled=!rows.length;
  }
@@ -903,7 +969,7 @@ function openReport(p){
  $('allDates').onclick=()=>{$('onDate').value='';refresh()};
  $('today').onclick=()=>{$('onDate').value=day(brDate());refresh()};
  $('latest').onclick=()=>{
-  $('onDate').value=$('scope').value==='all'?db.reports.map(r=>day(r.end)).sort().at(-1):day(db.reports[+$('scope').value].end);refresh()
+  $('onDate').value=$('scope').value==='all'?db.reports.map(r=>day(r.end)).sort().at(-1):choices.find(x=>x.value===$('scope').value).end;refresh()
  };
  for(const id of ['onDate','who','kind'])$(id).oninput=refresh;
  $('dialogForm').onsubmit=ev=>{ev.preventDefault();refresh()};
@@ -935,62 +1001,209 @@ function originalKey(e){
   return eventKey({date,time,pro,proc,plan});
  }catch{return ''}
 }
+function periodsOf(r){
+ return r.periods||[{start:r.start,end:r.end}];
+}
+function periodText(r){return r.start===r.end?r.start:r.start+' – '+r.end}
+function inRange(date,range){const d=day(date);return d>=day(range.start)&&d<=day(range.end)}
+function intersects(a,b){return day(a.start)<=day(b.end)&&day(b.start)<=day(a.end)}
+function inPeriod(e,r,index){
+ if(index<0)return true;
+ const ranges=periodsOf(r),range=ranges[index];
+ if(!range)return false;
+ if(e.date)return inRange(e.date,range);
+ const source=ranges[e.period??0];
+ return source&&inRange(source.start,range)&&inRange(source.end,range);
+}
 function mergeReport(r,next){
  const merged=structuredClone(r),byKey=new Map(merged.list.map(p=>[p.key,p]));
- let added=0,addedPeople=0,reopened=0,uncertain=0;
+ const periods=merged.periods=periodsOf(merged);
+ let period=periods.findIndex(s=>s.start===next.start&&s.end===next.end);
+ const review=new Map();
+ function flag(p){review.set(p.name,(review.get(p.name)||0)+1);uncertain++}
+ if(period<0)period=periods.push({start:next.start,end:next.end})-1;
+ const batch=(merged.recent?.batch||0)+1;
+ const mark=(e,id)=>({...e,id,period,batch});
+ let added=0,addedPeople=0,updated=0,resolved=0,uncertain=0,duplicates=0;
  for(const fresh of next.list){
- const old=byKey.get(fresh.key);
- if(!old){merged.list.push({...fresh,id:merged.list.length});added+=fresh.events.length;addedPeople++;continue}
- // Uma sessão salva só corresponde a uma linha da nova planilha.
- const existing=old.events.map(e=>[eventKey(e),originalKey(e)]);
- const overlap=day(next.start)<=day(r.end)&&day(next.end)>=day(r.start);
- const startCount=old.events.length,missing=old.events.filter(e=>!e.date),prevDates=new Set(old.events.map(e=>e.date).filter(Boolean));
- let extra=0;
- for(const e of fresh.events){
- if(e.date||overlap){
- const k=eventKey(e),match=existing.findIndex(pair=>pair?.includes(k));
- if(match>=0){existing[match]=null;continue}
+  const old=byKey.get(fresh.key);
+  if(!old){
+   const p={...fresh,id:merged.list.length,events:fresh.events.map(mark),firstBatch:batch};
+   merged.list.push(p);byKey.set(p.key,p);added+=p.events.length;addedPeople++;continue;
+  }
+  // Datas ausentes só podem coincidir dentro do intervalo de origem.
+  // Cada sessão da base pode corresponder a uma única linha da importação.
+  const existing=old.events.map(e=>({e,range:periods[e.period??0],key:eventKey(e),original:originalKey(e)}));
+  const used=new Set(),skip=new Set();
+  for(const e of fresh.events){
+   const k=eventKey(e);
+   const match=existing.find(row=>!used.has(row)&&(k===row.key||k===row.original)&&(e.date||(row.e.period??0)===period));
+   if(match){used.add(match);skip.add(e);duplicates++}
+  }
+  const priorDates=new Set(old.events.map(e=>e.date).filter(Boolean));
+  const touches=existing.some(row=>row.e.date?inRange(row.e.date,next):intersects(row.range,next));
+  const before=old.events.length;
+  let newDates=0;
+  for(const e of fresh.events){
+   if(skip.has(e))continue;
+   const ambiguous=existing.find(row=>!used.has(row)&&(e.date
+    ?!row.e.date&&inRange(e.date,row.range)
+    :row.e.date&&!row.e.wasIncomplete?inRange(row.e.date,next):intersects(row.range,next)));
+   if(ambiguous){
+    // Não atribuir uma data incerta a uma guia já conferida.
+    flag(old);used.add(ambiguous);continue;
+   }
+   old.events.push(mark(e,old.events.length));added++;
+   if(e.date&&!priorDates.has(e.date)){priorDates.add(e.date);newDates++}
+  }
+  if(old.events.length===before)continue;
+  updated++;
+  if(state(old)===3&&!isInactive(old)){old.resolvedBefore=batch;resolved++}
+  const known=priorDates.size,missing=old.events.filter(e=>!e.date).length;
+  old.days=Math.min(known+missing,Math.max(known,touches?Math.max(old.days+newDates,fresh.days):old.days+fresh.days));
+  // O acompanhamento só muda por uma ação da equipe.
  }
- if(!e.date&&overlap&&old.events.length>=fresh.events.length){uncertain++;continue}
- if(e.date&&missing.length&&day(e.date)>=day(r.start)&&day(e.date)<=day(r.end)){uncertain++;continue}
- old.events.push({...e,id:old.events.length});added++;
- if(e.date&&!prevDates.has(e.date)){prevDates.add(e.date);extra++}
+ if(added){
+  merged.recent={batch,period};
+  if(day(next.start)<day(merged.start))merged.start=next.start;
+  if(day(next.end)>day(merged.end))merged.end=next.end;
  }
- const distinct=new Set(old.events.filter(e=>e.date).map(e=>e.date)).size;
- old.days=overlap?Math.min(old.events.length,distinct+old.events.filter(e=>!e.date).length,Math.max(distinct,old.days+extra,fresh.days)):old.days+fresh.days;
- if(old.events.length>startCount&&state(old)===3&&!isInactive(old)){
- old.state=0;record(old,'Reaberto por nova falta');reopened++;
+ return {merged,added,addedPeople,updated,resolved,uncertain,duplicates,review};
+}
+// As versões anteriores podiam criar listas independentes. Reunir somente após a confirmação.
+function previousReports(reports){
+ if(reports.length===1)return reports[0];
+ const merged=structuredClone(reports[0]);
+ merged.periods=periodsOf(merged);
+ const byKey=new Map(merged.list.map(p=>[p.key,p]));
+ for(const r of reports.slice(1)){
+  if(periodsOf(r).some(a=>merged.periods.some(b=>intersects(a,b))))throw Error('Há períodos antigos sobrepostos. Confira os intervalos antes de juntar os registros.');
+  const offset=merged.periods.length;
+  merged.periods.push(...periodsOf(r));
+  if(day(r.start)<day(merged.start))merged.start=r.start;
+  if(day(r.end)>day(merged.end))merged.end=r.end;
+  for(const patient of r.list){
+   const p=structuredClone(patient),prior=byKey.get(p.key);
+   for(const e of p.events){e.period=(e.period??0)+offset;delete e.batch}
+   delete p.firstBatch;
+   if(!prior){p.id=merged.list.length;merged.list.push(p);byKey.set(p.key,p);continue}
+   for(const e of p.events)prior.events.push({...e,id:prior.events.length});
+   prior.days+=p.days;
+   const latest=q=>historyRows(q).filter(h=>h.label!=='Reaberto por nova falta').at(-1)?.stamp||'';
+   if(latest(p)>latest(prior)||(!latest(prior)&&!latest(p)&&!state(prior)&&state(p))){
+    prior.state=state(p);
+    if(p.situation)prior.situation=p.situation;
+   }
+   if(p.situation&&!prior.situation)prior.situation=p.situation;
+   prior.logs=[...(prior.logs||[]),...(p.logs||[])];
+  }
  }
- }
- if(day(next.start)<day(merged.start))merged.start=next.start;
- if(day(next.end)>day(merged.end))merged.end=next.end;
- return {merged,added,addedPeople,reopened,uncertain};
+ return merged;
 }
 function previewImport(next){
- const candidates=db.reports.filter(r=>day(next.start)<=day(r.end)&&day(next.end)>=day(r.start));
- if(candidates.length>1)throw Error('A planilha cruza mais de um período já cadastrado. Importe um período por vez.');
- const current=candidates[0]||report(),idx=db.reports.indexOf(current);
- const crosses=db.reports.some(other=>other!==current&&day(other.start)<=([day(current.end),day(next.end)].sort()[1])&&day(other.end)>=([day(current.start),day(next.start)].sort()[0]));
- const {merged,added,addedPeople,reopened,uncertain}=mergeReport(current,next);
- const total=next.list.reduce((n,p)=>n+p.events.length,0),missing=next.list.flatMap(p=>p.events).filter(e=>!e.date).length;
- const same=next.start===current.start&&next.end===current.end;
- const summary=`<p><strong>${esc(next.start)} – ${esc(next.end)}</strong><br>${plural(next.list.length,'assistido','assistidos')} · ${plural(total,'falta','faltas')} · ${missing} sem data</p>`;
- const warnings=uncertain?`<p class="red">Possíveis repetições por falta de data (${uncertain}). Esses registros ficam fora da importação. Confira as datas e reimporte o arquivo.</p>`:'';
- if(crosses&&!candidates.length){
- show('Importar em período separado',summary+'<p>Há outro período entre as datas. Para manter os totais separados, o app abrirá um novo período.</p>','Importar',()=>{db.reports.push(next);switchReport(db.reports.length-1);toast('Planilha importada.')});
- return;
+ const current=previousReports(db.reports);
+ const {merged,added,addedPeople,updated,resolved,uncertain,duplicates,review}=mergeReport(current,next);
+ const total=next.list.reduce((n,p)=>n+p.events.length,0);
+ const same=periodsOf(current).some(s=>s.start===next.start&&s.end===next.end);
+ const summary=`<div class="importHeading">${icon('CalendarDays')}<strong>${esc(periodText(next))}</strong></div>`;
+ const warnings=uncertain?`<details class="importWarning"><summary>${plural(uncertain,'possível repetição sem data','possíveis repetições sem data')} · Ver nomes</summary><p>Essas linhas ficaram de fora. Confira as datas nos blocos dos assistidos antes de reimportar.</p><ul>${[...review].map(([name,n])=>'<li>'+esc(name)+' · '+n+'</li>').join('')}</ul></details>`:'';
+ if(!added&&db.reports.length===1){
+  show(same?'Período já cadastrado':'Nenhuma falta nova',summary+`<p>${plural(duplicates,'falta já registrada','faltas já registradas')}. Os dados e as marcações foram mantidos.</p>`+warnings,'Voltar à lista',()=>{});return;
  }
- if(!added&&candidates.length){
- show(same?'Período já cadastrado':'Nenhuma falta nova',summary+warnings+'<p>Os registros e as anotações existentes serão mantidos.</p>','Abrir período existente',()=>switchReport(idx));return
- }
- show('Importar planilha',summary+(candidates.length?'':`<label class="fieldLabel">Como importar<select id="mode" class="field"><option value="merge">Somar ao período de ${esc(current.start)} a ${esc(current.end)}</option><option value="new">Abrir período separado</option></select></label>`)+
- `<div id="mergeDetails"><p><strong>${added} novas faltas · ${addedPeople} novos assistidos</strong></p><p>${reopened} casos resolvidos serão reabertos por nova falta. Os registros de contato e observações serão mantidos. Repetições identificadas pelo nome, data, hora, convênio, profissional e procedimento não serão somadas.</p>${warnings}</div>
- <p id="separate" hidden>O novo período começa com os assistidos pendentes. O histórico dos períodos anteriores continua disponível em Relatórios.</p>`,'Importar',()=>{
- if($('mode')?.value==='new'){db.reports.push(next);switchReport(db.reports.length-1)}
- else{db.reports[idx]=merged;switchReport(idx)}
- toast('Planilha importada.');
+ const stats=[
+  [added,'Faltas novas','CalendarX2'],
+  [addedPeople,'Novos assistidos','UserRound'],
+  [updated,'Assistidos atualizados','Users'],
+  [resolved,'Resolvidos mantidos','CircleCheck']
+ ];
+ const note=db.reports.length>1?'<p>As listas dos períodos anteriores também serão reunidas. Cada assistido terá um único bloco.</p>':'';
+ const missing=next.list.flatMap(p=>p.events).filter(e=>!e.date).length;
+ show('Somar faltas ao acompanhamento',summary+
+ `<div class="importStats">${stats.map(([n,label,ic])=>`<div>${icon(ic)}<b>${n}</b><span>${label}</span></div>`).join('')}</div>
+ <p>${plural(total,'falta na planilha','faltas na planilha')} · ${duplicates} já registradas${missing?' · '+missing+' sem data':''}</p>
+ <p>O nome completo identifica o assistido. Novos nomes entram em <strong>Pendentes</strong>. Quem já estava na lista mantém o status, a situação, os contatos e as marcações.</p>
+ <p>A prioridade considera as faltas acumuladas em todos os períodos.</p>`+note+warnings,'Importar',()=>{
+  db.reports=[merged];switchReport(0);
+  toast(plural(added,'falta adicionada','faltas adicionadas')+'. Acompanhamentos preservados.');
  });
- if($('mode'))$('mode').onchange=()=>{$('mergeDetails').hidden=$('mode').value==='new';$('separate').hidden=!$('mergeDetails').hidden};
+}
+function periodPatients(){
+ const r=report();
+ return periodIndex<0?r.list:r.list.filter(p=>p.events.some(e=>inPeriod(e,r,periodIndex)));
+}
+function inRecentGroup(p,group){
+ const batch=report().recent?.batch;
+ if(!batch||isInactive(p))return false;
+ if(group==='new')return p.firstBatch===batch&&state(p)===0;
+ return group==='resolved'&&state(p)===3&&p.events.some(e=>e.batch===batch)&&p.resolvedBefore===batch;
+}
+function renderPeriods(r,all){
+ const ranges=periodsOf(r),multiple=ranges.length>1,selected=ranges[periodIndex];
+ const count=all.reduce((a,p)=>a+(selected?p.events.filter(e=>inPeriod(e,r,periodIndex)).length:score(p)),0);
+ const title=selected?periodText(selected):multiple?'Todos os períodos':periodText(r);
+ $('period').innerHTML=icon('CalendarDays')+esc(title)+icon('ChevronDown');
+ $('summary').innerHTML=plural(all.length,'paciente','pacientes')+'<span class="sep"></span>'+plural(count,'falta','faltas')+(selected?' no período':multiple?' no total':count===1?' registrada':' registradas');
+ const bar=$('importBar');
+ bar.hidden=!selected&&!r.recent;
+ if(bar.hidden){bar.innerHTML='';return}
+ if(selected){
+  bar.innerHTML=`<div>${icon('CalendarDays')}<span>Lista filtrada por período. Os blocos mostram o total acumulado.</span></div><button class="textBtn" data-act="slice" data-index="-1">${icon('X')}Todos os períodos</button>`;
+  return;
+ }
+ const totals=[['new','Novos pendentes','UserRound'],['resolved','Resolvidos com novas faltas','CircleCheck']];
+ bar.innerHTML=`<div>${icon('FileUp')}<span>Última importação <strong>${esc(periodText(ranges[r.recent.period]))}</strong></span></div>
+ <div class="quickGroups">${totals.map(([id,label,ic])=>{
+  const n=all.filter(p=>inRecentGroup(p,id)).length;
+  return `<button type="button" aria-pressed="${recentFilter===id}" class="quick ${id}" data-act="recent" data-group="${id}" ${!n&&recentFilter!==id?'disabled':''}>${icon(ic)}${label} <b>${n}</b></button>`;
+ }).join('')}</div>`;
+}
+function additionBadge(p){
+ const r=report(),batch=r.recent?.batch;
+ if(periodIndex>=0){
+  const n=p.events.filter(e=>inPeriod(e,r,periodIndex)).length;
+  return `<span class="batchBadge">${n} no período</span>`;
+ }
+ if(!batch)return '';
+ const n=p.events.filter(e=>e.batch===batch).length;
+ if(!n)return '';
+ const label=inRecentGroup(p,'new')?'Novo pendente':'+'+n+' na última importação';
+ return `<span class="batchBadge" data-tip="${esc(periodText(periodsOf(r)[r.recent.period]))}">${label}</span>`;
+}
+function eventOrigin(e){
+ const r=report(),ranges=periodsOf(r);
+ if(!r.recent&&ranges.length===1)return '';
+ const inView=periodIndex>=0&&inPeriod(e,r,periodIndex);
+ const recent=periodIndex<0&&r.recent&&e.batch===r.recent.batch;
+ const origin=ranges[e.period??0];
+ return `${inView||recent?`<span class="batchBadge">${inView?'Neste período':'Última importação'}</span>`:''}${!e.date&&origin?`<span class="sourceRange">Planilha de ${esc(periodText(origin))}</span>`:''}`;
+}
+function periodMenu(){
+ const items=db.reports.map((r,i)=>{
+  const ranges=periodsOf(r),each=ranges.map((s,j)=>{
+   let n=0,count=0;
+   for(const p of r.list){
+    const inRange=p.events.filter(e=>inPeriod(e,r,j)).length;
+    if(inRange)n++;count+=inRange;
+   }
+   return {title:periodText(s),n,count,j,start:day(s.start)};
+  }).sort((a,b)=>b.start.localeCompare(a.start));
+  if(each.length>1)each.unshift({title:'Todos os períodos',n:r.list.length,count:r.list.reduce((n,p)=>n+p.events.length,0),j:-1});
+  return each.map(({title,n,count,j})=>{
+   const selected=db.current===i&&(periodIndex===j||ranges.length===1);
+   return `<button type="button" class="control option" data-act="slice" data-report="${i}" data-index="${ranges.length===1?-1:j}" aria-pressed="${selected}">${icon('CalendarDays')}<span>${esc(title)}<small>${plural(n,'paciente','pacientes')} · ${plural(count,'falta','faltas')}</small></span>${selected?icon('Check'):''}</button>`;
+  }).join('');
+ }).join('');
+ show('Períodos de acompanhamento',`<div class="periodList">${items}</div>
+ <p>Escolha um período para ver quem faltou nele. O total e a prioridade de cada assistido acumulam todas as faltas.</p>
+ <button type="button" class="control primary addPeriod" data-act="import">${icon('FileUp')}Importar outro período</button>`);
+}
+function choosePeriod(idx,section=db.current){
+ db.current=section;periodIndex=idx;expanded=null;pg=1;setFilters();render();modal.close();
+}
+function chooseRecent(group){
+ const active=recentFilter===group;
+ setFilters();recentFilter=active?'':group;view=group==='resolved'?3:0;pg=1;expanded=null;render();
+ const tab=$('tabs').querySelector('.on');$('tabs').scrollLeft=tab.offsetLeft-$('tabs').offsetLeft-15;
 }
 
 const api='https://snknxxzkfsuiexmtqmwg.supabase.co',pub='sb_publishable_JqPE-uY4V40v3kPucBLBdA_Ek3QTYf7';
@@ -1019,7 +1232,7 @@ function indicate(label,error=false){
 }
 function docs(obj){
  const all=new Map();
- const catalog={version:obj.version,limits:obj.limits,inactive:obj.inactive,reports:obj.reports.map(({start,end,list})=>({start,end,count:list.length}))};
+ const catalog={version:obj.version,limits:obj.limits,inactive:obj.inactive,reports:obj.reports.map(({start,end,list,periods,recent})=>({start,end,count:list.length,periods,recent}))};
  if(archivedAttendance)catalog.attendance=archivedAttendance;
  all.set('catalog',catalog);obj.reports.forEach((r,i)=>r.list.forEach((p,j)=>all.set(i+':'+j,p)));
  return all;
@@ -1028,7 +1241,7 @@ async function loadCloud(){
  const raw=await rpc('ler_faltas');
  if(!raw.catalog)throw Error('restricted');
  const {attendance,...meta}=raw.catalog[1];
- const next={...meta,current:meta.reports.length-1,reports:meta.reports.map(({start,end,count},i)=>({start,end,list:Array.from({length:count},(_,j)=>raw[i+':'+j][1])}))};
+ const next={...meta,current:meta.reports.length-1,reports:meta.reports.map(({start,end,count,periods,recent},i)=>({start,end,periods,recent,list:Array.from({length:count},(_,j)=>raw[i+':'+j][1])}))};
  db=valid(next);
  archivedAttendance=attendance;
  versions=new Map(Object.entries(raw).map(([k,[id,value]])=>[k,{id,text:JSON.stringify(value)}]));
