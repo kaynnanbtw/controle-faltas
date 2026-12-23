@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-QjBB6m3tMJBXZUPv91oQGEuUlIhBAPzeEi2wrDy1p0Q='; connect-src https://snknxxzkfsuiexmtqmwg.supabase.co; object-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-p7eHVD4qU24v1iGo5xZ3i8VVFE5vDyoSRw8j20mYb+I='; connect-src https://snknxxzkfsuiexmtqmwg.supabase.co; object-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Controle de faltas • Espaço Lavorato</title>
 <style>:root{--bg:#090f1c;--nav:#0e1626;--surface:#111b2e;--line:#27364e;--sub:#9cacc5;--text:#f2f6ff;--blue:#67a3ff;--green:#4bd898;color-scheme:dark;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);scroll-padding-top:18px}
 *{box-sizing:border-box}
@@ -223,6 +223,17 @@ h1{font-size:25px}.headline{gap:15px;margin:21px 0 15px}.tools{width:100%}.headl
 .periodList small{display:block;font-size:12px;font-weight:400;color:#afc3e0;margin-top:3px}
 .dialogBody .addPeriod{justify-content:center}
 .importHeading{font-size:15px}
+.importSafe{display:flex;gap:10px;padding:12px;background:#0b2928;border:1px solid #1a5447;border-radius:10px;color:#bfdbd7;font-size:13px}
+.importSafe .ic{color:#5cdfad;margin-top:2px}
+.importSafe strong{display:block;color:#72e4b7;font-size:14px;margin-bottom:3px}
+.previewChanges{min-width:0;border:1px solid #2c4162;border-radius:9px;background:#0d182a}
+.previewChanges summary{cursor:pointer;padding:10px 12px;color:#a5caff;font-size:13px;font-weight:600}
+.previewScroll{max-height:195px;overflow:auto;scrollbar-color:#354e70 transparent}
+.previewRow{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #273953;padding:9px 12px;font-size:12px;font-weight:600}
+.previewRow small{display:block;font-size:12px;margin-top:2px}
+.previewTotal{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;color:#aebdd3}
+.previewTotal b{color:#edf4ff}
+.dialogBody:has(.importSafe){grid-template-columns:minmax(0,1fr)}
 .importWarning{border-radius:9px;border:1px solid #70572a;background:#342a19;padding:10px 12px;color:#ffd37d;font-size:13px}
 .importWarning summary{cursor:pointer;font-weight:600}
 .importWarning p,.importWarning ul{margin:9px 0 0;color:#f1dfbd}
@@ -1100,9 +1111,36 @@ function previousReports(reports){
  }
  return merged;
 }
+// Conferir todos os registros já existentes antes de oferecer a confirmação.
+function checkImport(current,merged){
+ const updated=[];
+ for(const old of current.list){
+  const p=merged.list[old.id];
+  if(!p||p.key!==old.key||state(p)!==state(old)||p.situation!==old.situation||
+     JSON.stringify(p.logs)!==JSON.stringify(old.logs)||
+     JSON.stringify(p.events.slice(0,old.events.length))!==JSON.stringify(old.events)){
+   throw Error('Importação interrompida para preservar o acompanhamento. Nenhuma alteração foi aplicada.');
+  }
+  if(p.events.length>old.events.length)updated.push({p,before:old.events.length});
+ }
+ return updated;
+}
+function previewChanges(changes){
+ if(!changes.length)return '';
+ const rank=p=>isInactive(p)?-1:state(p);
+ changes.sort((a,b)=>rank(b.p)-rank(a.p)||a.p.name.localeCompare(b.p.name,'pt-BR'));
+ return `<details class="previewChanges"><summary>Conferir nomes e totais (${changes.length})</summary>
+ <div class="previewScroll" tabindex="0" aria-label="Assistidos com novas faltas">
+ ${changes.map(({p,before})=>{
+  const s=rank(p),n=score(p);
+  return `<div class="previewRow"><span>${esc(p.name)}<small style="color:${states[s]?.[3]||'#a4b2c7'}">${s<0?'Inativo':states[s][0]}</small></span>
+  <span class="previewTotal" aria-label="De ${before} para ${n} faltas">${before} → <b>${n}</b></span></div>`;
+ }).join('')}</div></details>`;
+}
 function previewImport(next){
  const current=previousReports(db.reports);
  const {merged,added,addedPeople,updated,resolved,uncertain,duplicates,review}=mergeReport(current,next);
+ const changes=checkImport(current,merged);
  const total=next.list.reduce((n,p)=>n+p.events.length,0);
  const same=periodsOf(current).some(s=>s.start===next.start&&s.end===next.end);
  const summary=`<div class="importHeading">${icon('CalendarDays')}<strong>${esc(periodText(next))}</strong></div>`;
@@ -1120,9 +1158,10 @@ function previewImport(next){
  const missing=next.list.flatMap(p=>p.events).filter(e=>!e.date).length;
  show('Somar faltas ao acompanhamento',summary+
  `<div class="importStats">${stats.map(([n,label,ic])=>`<div>${icon(ic)}<b>${n}</b><span>${label}</span></div>`).join('')}</div>
- <p>${plural(total,'falta na planilha','faltas na planilha')} · ${duplicates} já registradas${missing?' · '+missing+' sem data':''}</p>
- <p>O nome completo identifica o assistido. Novos nomes entram em <strong>Pendentes</strong>. Quem já estava na lista mantém o status, a situação, os contatos e as marcações.</p>
- <p>A prioridade considera as faltas acumuladas em todos os períodos.</p>`+note+warnings,'Importar',()=>{
+ <div class="importSafe">${icon('ShieldCheck')}<div><strong>Nenhum caso será reaberto.</strong><span>As novas faltas serão somadas no mesmo bloco. Quem já foi contatado mantém o status e o histórico. Só novos assistidos entram em Pendentes.</span></div></div>
+ ${previewChanges(changes)}
+ <p>${plural(next.list.length,'assistido','assistidos')} · ${plural(total,'falta','faltas')} na planilha · ${duplicates} já registradas${missing?' · '+missing+' sem data':''}</p>
+ <p>O app identifica o assistido pelo nome completo e atualiza a prioridade pelo total acumulado de faltas.</p>`+note+warnings,'Somar faltas',()=>{
   db.reports=[merged];switchReport(0);
   toast(plural(added,'falta adicionada','faltas adicionadas')+'. Acompanhamentos preservados.');
  });
